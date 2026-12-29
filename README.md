@@ -29,6 +29,7 @@ Cada jogo tem um arquivo em `dados/`. O workflow `dados` roda `npm run dados` a 
 - `proximos`: próximos patches já conhecidos. Sem data de fim, o site estima 42 dias.
 - `ignorar`: nomes que a fonte traz e não interessam, tipo evento de drop em dobro.
 - `banners`: `arma` separa a arma do personagem. No ZZZ a arma entra à mão, porque a API usa outro nome. `outroTiro` é o banner que não aceita o tiro normal do jogo.
+- `sorteio`: evento de skin, em que o prêmio sai na sorte. Fica fora da conta.
 - `ciclo`: endgame que repete a cada tantos dias.
 - `login`: quantos dias de login o evento pede. `porDia` é o prêmio de cada dia; sem ele, o total é dividido por igual.
 

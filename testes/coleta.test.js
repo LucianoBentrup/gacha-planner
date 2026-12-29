@@ -143,6 +143,14 @@ test('item pago do Silver Palace não vira prêmio', () => {
   assert.deepEqual(silverPalace.ler({ rsp: { ret: { data } } }).eventos, []);
 });
 
+test('sorteio de skin do Silver Palace sai da lista de prêmio a confirmar', () => {
+  const noticeContent = '◇ Event Duration\n◆ From launch until 2027/01/25 05:59:59 (UTC+8).\n◇ Prize Pool Details\n◆ Judgement Shot ×10';
+  const { eventos } = silverPalace.ler({ rsp: { ret: { data: [{ contentList: [{ languageType: 'en_US', shortTitle: '"Starlight Gleaning" Event Details', noticeContent }] }] } } });
+  const dados = { ...base(), eventos: [{ id: 'starlight', nome: 'Starlight Gleaning', valor: null }] };
+  mesclar(dados, { eventos }, AGORA);
+  assert.deepEqual([dados.eventos[0].valor, dados.eventos[0].sorteio], [0, true]);
+});
+
 test('anúncio da versão do ZZZ traz os logins com prêmio e prazo', () => {
   const p = (linha) => `<p style="line-height: 2;">${linha}</p>`;
   const anuncio = {

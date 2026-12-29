@@ -29,10 +29,13 @@ function evento(texto, titulo) {
   const nome = titulo.match(/^"(.+)" Event Details$/)?.[1] ?? ((valor || tiros) && titulo);
   if (!nome || !fim) return null;
 
+  // Sorteio de skin até tem tiro no meio, mas a chave é comprada.
+  const sorteio = texto.includes('◇ Prize Pool');
   return {
     nome,
     fim,
-    valor: valor ?? (tiros && 0),
+    ...(sorteio && { sorteio }),
+    valor: valor ?? ((tiros || sorteio) && 0),
     tiros,
     login: Number(texto.match(/(\d+) cumulative days of logins/)?.[1]) || undefined,
   };

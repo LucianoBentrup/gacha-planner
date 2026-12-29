@@ -60,7 +60,7 @@ export function mesclar(dados, { eventos, banners = [], patch, patchFim }, agora
       avisos.push(`novo: ${lido.nome}`);
       continue;
     }
-    for (const campo of ['inicio', 'fim', 'imagem', 'login']) atual[campo] = lido[campo] ?? atual[campo];
+    for (const campo of ['inicio', 'fim', 'imagem', 'login', 'sorteio']) atual[campo] = lido[campo] ?? atual[campo];
     if (lido.valor !== undefined) {
       if (atual.valor === null) Object.assign(atual, { valor: lido.valor, tiros: lido.tiros });
       else if (atual.valor !== lido.valor || atual.tiros !== lido.tiros) {

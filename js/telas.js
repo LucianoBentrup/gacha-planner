@@ -19,6 +19,7 @@ const etiqueta = (jogo) => `<span class="jogo" style="--cor:${jogo.cor}">${jogo.
 
 const emQuantosPulls = (evento, ctx) => {
   const t = textos(ctx.estado.idioma);
+  if (evento.sorteio) return t.sorteio;
   if (evento.valor === null) return t.valorDesconhecido;
   if (!evento.valor && !evento.tiros) return t.semPulls;
   const pulls = evento.valor / evento.jogo.custo + (evento.tiros ?? 0);

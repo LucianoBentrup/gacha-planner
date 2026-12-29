@@ -176,7 +176,8 @@
       "id": "starlight-gleaning",
       "nome": "Starlight Gleaning",
       "fim": "2027-01-25T05:59+08:00",
-      "valor": null
+      "valor": 0,
+      "sorteio": true
     }
   ],
   "endgame": [
