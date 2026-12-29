@@ -28,7 +28,7 @@
     },
     {
       "id": "306",
-      "nome": "Planarcadia Reverie",
+      "nome": "'En-nah' Arcadia Symphony!",
       "inicio": "2026-12-21T04:00",
       "fim": "2027-01-31T19:59Z",
       "valor": 1360
@@ -45,7 +45,7 @@
       "nome": "Ready to Move Out",
       "inicio": "2027-01-20T12:30Z",
       "fim": "2027-01-31T19:59Z",
-      "valor": null
+      "valor": 0
     }
   ],
   "endgame": [
@@ -89,6 +89,7 @@
   "fontes": [
     "https://api.ennead.cc/mihoyo/starrail/calendar",
     "https://allthings.how/honkai-star-rail-4-8-pull-count/",
-    "https://allthings.how/honkai-star-rail-5-0-release-date/"
+    "https://allthings.how/honkai-star-rail-5-0-release-date/",
+    "https://www.theclick.gg/honkai-star-rail-4-8-events/"
   ]
 }
