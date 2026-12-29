@@ -17,28 +17,41 @@ export const previsaoDe = (jogo, ctx) =>
 
 const etiqueta = (jogo) => `<span class="jogo" style="--cor:${jogo.cor}">${jogo.sigla}</span>`;
 
-function premio(evento, ctx) {
+const emQuantosPulls = (evento, ctx) => {
   const t = textos(ctx.estado.idioma);
   if (evento.valor === null) return t.valorDesconhecido;
   if (!evento.valor && !evento.tiros) return t.semPulls;
   const pulls = evento.valor / evento.jogo.custo + (evento.tiros ?? 0);
+  return `<b>+${numero(pulls, ctx.estado.idioma)} pull${pulls >= 2 ? 's' : ''}</b>`;
+};
+
+function moedas({ valor, tiros, jogo }, ctx) {
   const partes = [];
-  if (evento.valor) partes.push(`${numero(evento.valor, ctx.estado.idioma)} ${evento.jogo.moeda}`);
-  if (evento.tiros) partes.push(`${evento.tiros} ${evento.jogo.tiro}`);
-  return `<b>+${numero(pulls, ctx.estado.idioma)} pull${pulls >= 2 ? 's' : ''}</b> <small>${partes.join(' + ')}</small>`;
+  if (valor) partes.push(`${numero(valor, ctx.estado.idioma)} ${jogo.moeda}`);
+  if (tiros) partes.push(`${tiros} ${jogo.tiro}`);
+  return partes.join(' + ');
 }
 
-function prazo(evento, ctx) {
-  const { agora, estado } = ctx;
+function quanto(evento, { agora, estado }) {
   const t = textos(estado.idioma);
   const cerca = evento.previsto ? '≈ ' : '';
-  const agenda = evento.fim === null ? '' : ` · <a href="${esc(linkAgenda(evento, estado.idioma, agora))}" target="_blank" rel="noopener">${t.agenda}</a>`;
-
-  if (evento.inicio > agora) return `<span>${t.comecaEm(cerca + duracao(evento.inicio - agora))}</span> <small>${dataCurta(evento.inicio, estado.idioma)}${agenda}</small>`;
-  if (evento.fim === null) return evento.semData ? t.semData : t.semPrazo;
+  if (evento.inicio > agora) return `<span>${t.comecaEm(cerca + duracao(evento.inicio - agora))}</span>`;
+  if (evento.fim === null) return `<span>${evento.semData ? t.semData : t.semPrazo}</span>`;
   const resta = evento.fim - agora;
-  return `<span class="${resta < 3 * DIA ? 'urgente' : ''}">${cerca}${duracao(resta)}</span> <small>${dataCurta(evento.fim, estado.idioma)}${agenda}</small>`;
+  return `<span class="${resta < 3 * DIA ? 'urgente' : ''}">${cerca}${duracao(resta)}</span>`;
 }
+
+const data = ({ inicio, fim }, { agora, estado }) => {
+  const quando = inicio > agora ? inicio : fim;
+  return quando === null ? '' : dataCurta(quando, estado.idioma);
+};
+
+// Tudo que abre e fecha passa por aqui, porque a tela é redesenhada inteira e perderia o que estava aberto.
+const dobra = (ctx, id, resumo, conteudo, classe = '') => `
+  <details id="${id}" class="${classe}" ${ctx.abertos.has(id) ? 'open' : ''}>
+    <summary id="${id}-resumo">${resumo}</summary>
+    ${conteudo}
+  </details>`;
 
 // Arredonda pra baixo: 9,96 não é 10.
 const emPulls = (n, idioma) => numero(Math.floor(n * 10) / 10, idioma);
@@ -79,30 +92,52 @@ export function faixa(ctx) {
   return `<div class="saldos" aria-live="polite">${jogos.map(saldo).join('')}</div>${jogos.filter(({ id }) => id === editando).map(editor).join('')}`;
 }
 
-const caixa = (evento) => {
-  const chave = esc(evento.chave);
-  return `<input type="checkbox" id="feito-${chave}" data-acao="feito" data-chave="${chave}" ${evento.marca?.estado === 'feito' ? 'checked' : ''}>`;
-};
-
 const botaoMarca = (evento, acao, texto) =>
   `<button class="discreto" id="${acao}-${esc(evento.chave)}" data-acao="${acao}" data-chave="${esc(evento.chave)}">${texto}</button>`;
 
-function login(evento, { estado, agora }) {
+// Login marca um dia por toque; os outros, uma caixa só.
+function marcador(evento, { estado, agora }) {
   const t = textos(estado.idioma);
-  if (!evento.login) return '';
-  if (evento.login === 1) return `<small>${t.login}</small>`;
-  if (evento.inicio > agora) return `<small>${t.loginDe(evento.login)}</small>`;
+  const chave = esc(evento.chave);
+  const feito = evento.marca?.estado === 'feito';
+  if (evento.inicio > agora && !evento.marca) return '<span class="marcar"></span>';
+  if (evento.login > 1 && !feito) {
+    const pegos = diasMarcados(evento).length;
+    return `<button class="marcar" id="feito-${chave}" data-acao="maisUmDia" data-chave="${chave}" aria-label="${t.maisUmDia(esc(evento.nome))}"><b>${pegos}/${evento.login}</b></button>`;
+  }
+  return `<label class="marcar"><input type="checkbox" id="feito-${chave}" data-acao="feito" data-chave="${chave}" aria-label="${esc(evento.nome)}" ${feito ? 'checked' : ''}></label>`;
+}
 
-  const pegos = diasMarcados(evento).length;
-  const faltam = evento.login - pegos;
+function alertaDeLogin(evento, { estado, agora }) {
+  if (!(evento.login > 1) || evento.inicio > agora) return '';
+  const t = textos(estado.idioma);
+  const faltam = evento.login - diasMarcados(evento).length;
   const possiveis = diasPossiveis(evento, evento.jogo.servidores[estado.jogos[evento.jogo.id].servidor], agora);
-  const alerta = !faltam || possiveis > faltam ? '' : possiveis < faltam ? t.soMais(possiveis) : t.todoDia;
-  const opcoes = Array.from({ length: evento.login + 1 }, (_, n) => `<option value="${n}" ${n === pegos ? 'selected' : ''}>${t.diasLogin(n, evento.login)}</option>`);
-  return `
-    <label class="dias">${t.login}
-      <select id="dias-${esc(evento.chave)}" data-acao="dias" data-chave="${esc(evento.chave)}">${opcoes.join('')}</select>
-      ${alerta && `<small class="urgente">${alerta}</small>`}
-    </label>`;
+  if (!faltam || possiveis > faltam) return '';
+  return `<span class="urgente">${possiveis < faltam ? t.soMais(possiveis) : t.todoDia}</span>`;
+}
+
+const legenda = (evento, ctx) => {
+  const t = textos(ctx.estado.idioma);
+  const login = evento.login ? `<span>${t.login}</span>` : '';
+  return `${etiqueta(evento.jogo)} ${evento.patch ? '' : `<span>${emQuantosPulls(evento, ctx)}</span>`} ${alertaDeLogin(evento, ctx) || login}`;
+};
+
+function detalhes(evento, ctx) {
+  const { estado, agora } = ctx;
+  const t = textos(estado.idioma);
+  const chave = esc(evento.chave);
+  const linhas = [moedas(evento, ctx), data(evento, ctx)].filter(Boolean).map((linha) => `<p>${linha}</p>`);
+  if (evento.login > 1 && !(evento.inicio > agora)) {
+    const pegos = diasMarcados(evento).length;
+    const opcoes = Array.from({ length: evento.login + 1 }, (_, n) => `<option value="${n}" ${n === pegos ? 'selected' : ''}>${t.diasLogin(n, evento.login)}</option>`);
+    linhas.push(`<label class="dias">${t.login} <select id="dias-${chave}" data-acao="dias" data-chave="${chave}">${opcoes.join('')}</select></label>`);
+  }
+  const acoes = [];
+  if (evento.fim !== null) acoes.push(`<a href="${esc(linkAgenda(evento, estado.idioma, agora))}" target="_blank" rel="noopener">${t.agenda}</a>`);
+  if (evento.marca?.estado === 'pulado') acoes.push(`<span>${t.pulado}</span> ${botaoMarca(evento, 'voltar', t.voltar)}`);
+  else if (!evento.marca?.estado) acoes.push(botaoMarca(evento, 'pular', t.pular));
+  return `<div class="detalhes">${linhas.join('')}<div class="acoes">${acoes.join('')}</div></div>`;
 }
 
 function proximoPatch(jogo, { estado, dados, agora }) {
@@ -121,29 +156,33 @@ export function telaPrazos(ctx) {
     .sort((a, b) => (a.fim ?? Infinity) - (b.fim ?? Infinity));
   if (!pendentes.length) return `<p class="vazio">${t.nadaPendente}</p>`;
 
-  const abertos = pendentes.filter((e) => !(e.inicio > ctx.agora));
-  const logo = abertos.filter((e) => e.fim !== null && e.fim - ctx.agora < 3 * DIA);
-  const depois = abertos.filter((e) => !logo.includes(e));
+  const comecaram = pendentes.filter((e) => !(e.inicio > ctx.agora));
+  const comPrazo = comecaram.filter((e) => e.fim !== null);
+  const fechaEm = (de, ate) => comPrazo.filter((e) => e.fim - ctx.agora >= de * DIA && e.fim - ctx.agora < ate * DIA);
+  const logo = fechaEm(0, 3);
   const futuros = [...pendentes.filter((e) => e.inicio > ctx.agora), ...jogos.map((jogo) => proximoPatch(jogo, ctx))].sort((a, b) => a.inicio - b.inicio);
 
-  const linha = (e) => `
-    <li class="${e.marca?.estado ?? ''}">
-      ${e.inicio > ctx.agora ? '<span></span>' : caixa(e)}
-      ${etiqueta(e.jogo)}
-      <div class="oque">
-        ${e.inicio > ctx.agora ? `<strong>${esc(e.nome)}</strong>` : `<label for="feito-${esc(e.chave)}"><strong>${esc(e.nome)}</strong></label>`}
-        ${e.patch ? '' : `<span>${premio(e, ctx)}</span>${login(e, ctx)}`}
-      </div>
-      <div class="quando">${prazo(e, ctx)}</div>
+  const linha = (e) => {
+    const resumo = `
+      <span class="oque"><strong>${esc(e.nome)}</strong><span class="legenda">${legenda(e, ctx)}</span></span>
+      <span class="quando">${quanto(e, ctx)}<small>${data(e, ctx)}</small></span>`;
+    return `
+    <li class="evento ${e.marca?.estado ?? ''}">
+      ${e.patch ? '<span class="marcar"></span>' : marcador(e, ctx)}
+      ${e.patch ? `<div class="resumo">${resumo}</div>` : dobra(ctx, `mais-${esc(e.chave)}`, resumo, detalhes(e, ctx))}
     </li>`;
-  const secao = (titulo, lista, classe = '') =>
-    lista.length ? `<section class="${classe}"><h2>${titulo}</h2><ul class="lista">${lista.map(linha).join('')}</ul></section>` : '';
+  };
+  const lista = (eventos) => `<ul class="lista">${eventos.map(linha).join('')}</ul>`;
+  const secao = (titulo, eventos, classe = '') => (eventos.length ? `<section class="${classe}"><h2>${titulo}</h2>${lista(eventos)}</section>` : '');
+  const fechada = (id, titulo, eventos) =>
+    eventos.length ? dobra(ctx, id, `<h2>${titulo}</h2> <small>${eventos.length}</small>`, lista(eventos), 'secao') : '';
 
   return (
     (secao(t.fechaLogo, logo, 'logo') || `<p class="calmo">${t.nadaLogo}</p>`) +
-    secao(t.fechaDepois, depois) +
-    secao(t.vaiComecar, futuros.filter((e) => !e.previsto)) +
-    secao(t.vaiComecarEstimado, futuros.filter((e) => e.previsto))
+    secao(t.fechaDepois, fechaEm(3, 14)) +
+    fechada('longe', t.fechaLonge, fechaEm(14, Infinity)) +
+    fechada('sem-prazo', t.semPressa, comecaram.filter((e) => e.fim === null)) +
+    fechada('vem-ai', t.vaiComecar, futuros)
   );
 }
 
@@ -154,20 +193,20 @@ export function telaEventos(ctx) {
 
   const cartao = (e) => `
     <article class="${e.marca?.estado ?? ''}">
-      <header>${etiqueta(e.jogo)}<div class="quando">${prazo(e, ctx)}</div></header>
       <div class="arte" style="--cor:${e.jogo.cor}">
         <span>${e.jogo.sigla}</span>
         ${e.imagem ? `<img src="${esc(e.imagem)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}
       </div>
-      <h3>${esc(e.nome)}</h3>
-      <p>${premio(e, ctx)}</p>
-      ${login(e, ctx)}
-      <footer>${
-        e.marca?.estado === 'pulado'
-          ? `<span>${t.pulado}</span>${botaoMarca(e, 'voltar', t.voltar)}`
-          : (e.inicio > ctx.agora && !e.marca ? '<span></span>' : `<label>${caixa(e)} ${t.feito}</label>`) +
-            (e.marca?.estado ? '' : botaoMarca(e, 'pular', t.pular))
-      }</footer>
+      <div class="evento">
+        ${marcador(e, ctx)}
+        ${dobra(
+          ctx,
+          `cartao-${esc(e.chave)}`,
+          `<span class="oque"><strong>${esc(e.nome)}</strong><span class="legenda">${legenda(e, ctx)}</span></span>
+           <span class="quando">${quanto(e, ctx)}</span>`,
+          detalhes(e, ctx),
+        )}
+      </div>
     </article>`;
 
   const filtro = jogos.some((jogo) => jogo.id === ctx.filtro) ? ctx.filtro : '';
@@ -176,13 +215,21 @@ export function telaEventos(ctx) {
     .filter((jogo) => !filtro || jogo.id === filtro)
     .flatMap((jogo) => eventosDe(jogo, ctx))
     .filter((e) => !e.venceu)
-    .sort((a, b) => ctx.jaMarcados.has(a.chave) - ctx.jaMarcados.has(b.chave) || (a.fim ?? Infinity) - (b.fim ?? Infinity));
+    .sort((a, b) => (a.fim ?? Infinity) - (b.fim ?? Infinity));
+
+  const marcados = eventos.filter((e) => ctx.jaMarcados.has(e.chave));
+  const futuros = eventos.filter((e) => e.inicio > ctx.agora && !marcados.includes(e));
+  const abertos = eventos.filter((e) => !marcados.includes(e) && !futuros.includes(e));
+  const cartoes = (lista) => `<div class="cartoes">${lista.map(cartao).join('')}</div>`;
+  const fechada = (id, titulo, lista) => (lista.length ? dobra(ctx, id, `<h2>${titulo}</h2> <small>${lista.length}</small>`, cartoes(lista), 'secao') : '');
 
   return `
     <div class="filtros">${opcoes
       .map(({ id, sigla }) => `<button id="filtro-${id}" data-acao="filtrar" data-jogo="${id}" aria-pressed="${id === filtro}">${sigla}</button>`)
       .join('')}</div>
-    ${eventos.length ? `<div class="cartoes">${eventos.map(cartao).join('')}</div>` : `<p class="vazio">${t.semEventos}</p>`}`;
+    ${abertos.length ? cartoes(abertos) : `<p class="vazio">${t.semEventos}</p>`}
+    ${fechada('eventos-vem-ai', t.vaiComecar, futuros)}
+    ${fechada('eventos-marcados', t.jaMarcados, marcados)}`;
 }
 
 export function telaPulls(ctx) {
@@ -215,6 +262,7 @@ export function telaPulls(ctx) {
         </table>
         ${p.semValor ? `<small>${t.semValor(p.semValor)}</small>` : ''}
 
+        ${dobra(ctx, `ajuste-${jogo.id}`, t.ajustarConta, `
         <div class="opcoes">
           <label><input type="checkbox" id="auto-${jogo.id}" data-acao="diaria-auto" data-jogo="${jogo.id}" ${conta.diariaAuto ? 'checked' : ''}> ${t.contarDiaria}</label>
           ${
@@ -230,7 +278,7 @@ export function telaPulls(ctx) {
               }> ${esc(item.nome)} <small>+${item.valor}</small></label>`,
             )
             .join('')}
-        </div>
+        </div>`)}
         <p class="bloqueado"><span>${t.pity}</span><em>${t.emBreve}</em></p>
       </section>`;
     })
@@ -249,7 +297,7 @@ export function telaAjustes(ctx) {
         <label><input type="checkbox" id="jogo-${jogo.id}" data-acao="jogo" data-jogo="${jogo.id}" ${ativo ? 'checked' : ''}>${etiqueta(jogo)} ${jogo.nome}</label>
         ${
           ativo
-            ? `<label class="servidor">${t.servidor} <select id="servidor-${jogo.id}" data-acao="servidor" data-jogo="${jogo.id}">${Object.keys(jogo.servidores)
+            ? `<label class="servidor"><span>${t.servidor}</span> <select id="servidor-${jogo.id}" aria-label="${t.servidor}" data-acao="servidor" data-jogo="${jogo.id}">${Object.keys(jogo.servidores)
                 .map((s) => `<option value="${s}" ${s === conta.servidor ? 'selected' : ''}>${t[s]}</option>`)
                 .join('')}</select></label>`
             : ''
@@ -270,8 +318,11 @@ export function telaAjustes(ctx) {
       <ul class="lista escolha">${JOGOS.map(opcao).join('')}</ul>
       ${jogosAtivos(ctx).length ? `<button id="comecar" data-acao="aba" data-aba="prazos">${t.comecar}</button>` : ''}
     </section>
-    <section>
-      <h2>${t.backup}</h2>
+    ${dobra(
+      ctx,
+      'levar',
+      `<h2>${t.backup}</h2>`,
+      `
       <p class="calmo">${t.backupDica}</p>
       <div class="linha">
         <button id="copiar" data-acao="copiar">${t.copiar}</button>
@@ -281,10 +332,8 @@ export function telaAjustes(ctx) {
       </div>
       <label for="colado">${t.colar}</label>
       <textarea id="colado" rows="3" spellcheck="false"></textarea>
-      <button id="importar" class="leve" data-acao="importar">${t.importar}</button>
-    </section>
-    <section>
-      <h2>${t.fontes}</h2>
-      <ul class="lista fontes">${JOGOS.map(fonte).join('')}</ul>
-    </section>`;
+      <button id="importar" class="leve" data-acao="importar">${t.importar}</button>`,
+      'secao',
+    )}
+    ${dobra(ctx, 'fontes', `<h2>${t.fontes}</h2>`, `<ul class="lista fontes">${JOGOS.map(fonte).join('')}</ul>`, 'secao')}`;
 }

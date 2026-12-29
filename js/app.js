@@ -22,13 +22,14 @@ let editando = '';
 let variacao = {};
 let fechaVariacao;
 let jaMarcados;
+const abertos = new Set();
 
 // Só o que já estava marcado ao abrir a tela sai do lugar. O resto fica parado enquanto a pessoa marca.
 const guardarMarcados = () =>
   (jaMarcados = new Set(Object.keys(estado.marcas).filter((chave) => estado.marcas[chave].estado)));
 guardarMarcados();
 
-const contexto = () => ({ estado, dados, filtro, editando, variacao, jaMarcados, agora: Date.now() });
+const contexto = () => ({ estado, dados, filtro, editando, variacao, jaMarcados, abertos, agora: Date.now() });
 
 function desenhar() {
   const t = textos(estado.idioma);
@@ -130,6 +131,7 @@ const acoes = {
     desenhar();
     document.querySelector(editando ? `#saldo-${jogo}` : `#faixa-${jogo}`).focus();
   },
+  maisUmDia: ({ chave }) => marcar(chave, (evento) => marcaDeLogin(evento, diasMarcados(evento).length + 1)),
   pular: ({ chave }) => marcar(chave, ({ marca }) => ({ ...marca, estado: 'pulado', em: Date.now() })),
   voltar: ({ chave }) => marcar(chave, ({ marca }) => marca.dias && { dias: marca.dias, em: marca.em }),
   desfazer() {
@@ -204,6 +206,8 @@ document.addEventListener('change', ({ target }) => {
   if (target.dataset.campo) setTimeout(corrigirSaldo, 0, target);
   else mudancas[target.dataset.acao]?.(target);
 });
+
+document.addEventListener('toggle', ({ target }) => (target.open ? abertos.add(target.id) : abertos.delete(target.id)), true);
 
 // Imagem que não carrega sai e deixa à mostra a cor do jogo.
 tela.addEventListener('error', ({ target }) => target.tagName === 'IMG' && target.remove(), true);
