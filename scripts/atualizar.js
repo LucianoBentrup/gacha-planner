@@ -26,6 +26,7 @@ async function completarPremios(eventos, dados, premio) {
     await esperar(1000);
     try {
       Object.assign(evento, premio(await (await baixar(evento.pagina)).text(), evento));
+      if (evento.valor === undefined) console.log(`  sem prêmio pra ${evento.nome}: a página não diz`);
     } catch (erro) {
       console.log(`  sem prêmio pra ${evento.nome}: ${erro.message}`);
     }
