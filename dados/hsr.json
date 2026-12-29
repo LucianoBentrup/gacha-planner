@@ -30,21 +30,21 @@
       "id": "306",
       "nome": "Planarcadia Reverie",
       "inicio": "2026-12-21T04:00",
-      "fim": "2027-02-01T03:59+08:00",
+      "fim": "2027-01-31T19:59Z",
       "valor": 1360
     },
     {
       "id": "303",
       "nome": "Containment Starts With a Roll",
       "inicio": "2027-01-13T12:00",
-      "fim": "2027-02-01T03:59+08:00",
+      "fim": "2027-01-31T19:59Z",
       "valor": 500
     },
     {
       "id": "307",
       "nome": "Ready to Move Out",
       "inicio": "2027-01-20T12:30Z",
-      "fim": "2027-02-01T03:59+08:00",
+      "fim": "2027-01-31T19:59Z",
       "valor": null
     }
   ],
