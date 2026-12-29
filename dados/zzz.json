@@ -52,6 +52,46 @@
       "inicio": "2027-01-01T10:00",
       "fim": "2027-01-12T03:59",
       "valor": 300
+    },
+    {
+      "id": "all-new-program",
+      "nome": "All-New Program",
+      "fim": "2027-01-12T03:59",
+      "valor": 0,
+      "tiros": 10
+    },
+    {
+      "id": "unbelievable-heart",
+      "nome": "Unbelievable Heart!",
+      "inicio": "2026-12-16T10:00",
+      "fim": "2027-01-04T03:59",
+      "valor": null
+    },
+    {
+      "id": "starbound-rendezvous",
+      "nome": "Starbound Rendezvous",
+      "inicio": "2026-12-23T10:00",
+      "fim": "2027-01-12T03:59",
+      "valor": 240
+    },
+    {
+      "id": "surprises-are-on-the-way",
+      "nome": "Surprises Are on the Way",
+      "inicio": "2027-01-01T10:00",
+      "fim": "2027-01-12T03:59",
+      "valor": 1600
+    },
+    {
+      "id": "enter-the-knight",
+      "nome": "Opening Act: Enter the Knight",
+      "fim": "2027-01-13T05:59+08:00",
+      "valor": null
+    },
+    {
+      "id": "auction-tycoon",
+      "nome": "Enigma of the Labyrinth: Auction Tycoon",
+      "fim": "2027-01-13T05:59+08:00",
+      "valor": null
     }
   ],
   "endgame": [
@@ -70,12 +110,22 @@
       "fim": "2027-01-08T03:59",
       "valor": 780,
       "ciclo": 14
+    },
+    {
+      "id": "annihilation_simulacrum",
+      "nome": "Annihilation Simulacrum",
+      "inicio": "2026-10-20T22:00Z",
+      "fim": "2027-01-12T21:59Z",
+      "ciclo": 84,
+      "valor": 580
     }
   ],
   "atualizado": "2026-12-29",
   "fontes": [
     "https://api.ennead.cc/mihoyo/zenless/calendar",
     "https://timesaver.gg/blog/zzz-polychrome-farming",
-    "https://timesaver.gg/blog/zzz-3-5"
+    "https://timesaver.gg/blog/zzz-3-5",
+    "https://www.theclick.gg/zenless-zone-zero-3-4-events-and-rewards/",
+    "https://www.icy-veins.com/zenless-zone-zero/annihilation-simulacrum"
   ]
 }
