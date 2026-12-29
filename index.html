@@ -15,7 +15,15 @@
   </header>
   <div id="faixa"></div>
   <main></main>
-  <footer id="rodape"></footer>
+  <footer id="rodape">
+    <p></p>
+    <button id="abrir-feedback" class="discreto" hidden></button>
+    <form id="feedback" hidden>
+      <label for="texto-feedback"></label>
+      <textarea id="texto-feedback" rows="4" maxlength="2000" required></textarea>
+      <button></button>
+    </form>
+  </footer>
   <div id="aviso" role="status" hidden></div>
   <script type="module" src="js/app.js"></script>
 </body>

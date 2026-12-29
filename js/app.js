@@ -2,6 +2,7 @@ import { JOGOS, jogoPorId } from './jogos.js';
 import { diasMarcados, trocarMarca } from './conta.js';
 import { contaNova, gravarEstado, lerEstado, validar } from './estado.js';
 import { textos } from './textos.js';
+import { ligarFeedback, traduzirFeedback } from './feedback.js';
 import { eventosDe, faixa, jogosAtivos, previsaoDe, telaAjustes, telaEventos, telaPrazos, telaPulls } from './telas.js';
 
 const TELAS = { prazos: telaPrazos, eventos: telaEventos, pulls: telaPulls, ajustes: telaAjustes };
@@ -38,7 +39,8 @@ function desenhar() {
   document.documentElement.lang = estado.idioma === 'pt' ? 'pt-BR' : 'en';
   idioma.textContent = estado.idioma === 'pt' ? 'EN' : 'PT';
   document.querySelector('#assinatura').textContent = t.assinatura;
-  document.querySelector('#rodape').textContent = t.aviso;
+  document.querySelector('#rodape p').textContent = t.aviso;
+  traduzirFeedback(estado.idioma);
   abas.innerHTML = Object.keys(TELAS)
     .map((nome) => `<button id="aba-${nome}" data-acao="aba" data-aba="${nome}" ${nome === aba ? 'aria-current="page"' : ''}>${t[nome]}</button>`)
     .join('');
@@ -228,3 +230,4 @@ await Promise.all(
   }),
 );
 desenhar();
+ligarFeedback(() => ({ tela: aba, idioma: estado.idioma }), avisar);

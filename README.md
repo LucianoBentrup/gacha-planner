@@ -18,6 +18,8 @@ Não tem build nem dependência. Qualquer servidor de arquivos serve:
 
 Feito pro Cloudflare Pages: `npm run montar` como comando de build e `dist` como pasta de saída. O site abre em `/gachaplanner`.
 
+O botão de feedback só aparece quando o projeto tem um banco D1 ligado com o nome `BANCO`. Ele guarda o texto, a tela, o idioma e o dia, nada sobre quem escreveu.
+
 ## Dados
 
 Cada jogo tem um arquivo em `dados/`. O workflow `dados` roda `npm run dados` a cada 6 horas e só faz commit quando algum evento mudou. Se uma fonte falhar, o arquivo daquele jogo fica como estava.

@@ -109,6 +109,8 @@ nav button[aria-current] { border-color: var(--texto); color: var(--texto); }
 main { display: grid; gap: 28px; padding-block: 24px 48px; }
 main > section { display: grid; gap: 12px; }
 #rodape { padding-bottom: 88px; color: var(--fraco); font-size: 14px; }
+#feedback:not([hidden]) { display: grid; gap: 8px; max-width: 520px; }
+#feedback button { justify-self: start; }
 
 .jogo {
   flex: none;
