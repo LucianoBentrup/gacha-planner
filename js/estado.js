@@ -18,6 +18,7 @@ export function contaNova(id) {
     saldo: 0,
     tiros: 0,
     extra: 0,
+    arma: 0,
     saldoEm: Date.now(),
     diariaAuto: true,
     diasPerdidos: 0,
@@ -68,7 +69,7 @@ export function validar(texto) {
     if (!lido.jogos[id]) continue;
     const conta = { ...contaNova(id), ...lido.jogos[id] };
     if (!(conta.servidor in servidores)) conta.servidor = servidorPadrao(jogoPorId(id));
-    for (const campo of ['saldo', 'tiros', 'extra', 'saldoEm', 'diasPerdidos']) conta[campo] = Number(conta[campo]) || 0;
+    for (const campo of ['saldo', 'tiros', 'extra', 'arma', 'saldoEm', 'diasPerdidos']) conta[campo] = Number(conta[campo]) || 0;
     if (!Array.isArray(conta.semanaisFora)) conta.semanaisFora = [];
     if (!conta.diasMarcados) conta.diasMarcados = {};
     estado.jogos[id] = conta;

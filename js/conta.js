@@ -149,6 +149,7 @@ export function preverPulls(jogo, dados, conta, eventos, agora) {
     tem,
     falta,
     extra,
+    arma: jogo.arma ? Math.floor(conta.arma / jogo.arma.custo) * jogo.arma.pulls : 0,
     hoje: emPulls(tem.moeda + extra, tem.tiros, jogo),
     noFim: Math.floor(emPulls(moedaNoFim, tem.tiros + falta.tiros, jogo)),
     diasPrevistos,

@@ -64,7 +64,7 @@ export function faixa(ctx) {
 
   const saldo = (jogo) => {
     const { hoje, tem } = previsaoDe(jogo, ctx);
-    const { extra } = estado.jogos[jogo.id];
+    const { extra, arma } = estado.jogos[jogo.id];
     const mudou = variacao[jogo.id];
     return `
       <button id="faixa-${jogo.id}" class="saldo" data-acao="editar" data-jogo="${jogo.id}" aria-expanded="${jogo.id === editando}" title="${t.corrigir(jogo.nome)}">
@@ -75,6 +75,7 @@ export function faixa(ctx) {
           `${n(tem.moeda)} ${jogo.moeda}`,
           `${tem.tiros} ${jogo.tiro}`,
           jogo.extra && extra && `${n(extra)} ${jogo.extra.nome}`,
+          jogo.arma && arma && `${n(arma)} ${jogo.arma.nome} (${t.arma})`,
         ]
           .filter(Boolean)
           .join('<br>')}</small>
@@ -83,7 +84,7 @@ export function faixa(ctx) {
 
   const editor = (jogo) => {
     const { tem } = previsaoDe(jogo, ctx);
-    const { extra } = estado.jogos[jogo.id];
+    const { extra, arma } = estado.jogos[jogo.id];
     const campo = (qual, rotulo, valor) => `
       <label for="${qual}-${jogo.id}">${rotulo}
         <input id="${qual}-${jogo.id}" data-campo="${qual}" data-jogo="${jogo.id}" type="number" inputmode="numeric" min="0" step="1" value="${valor}">
@@ -91,7 +92,7 @@ export function faixa(ctx) {
     return `
       <div class="editor">
         ${campo('saldo', jogo.moeda, tem.moeda)}${campo('tiros', jogo.tiro, tem.tiros)}
-        ${jogo.extra ? campo('extra', jogo.extra.nome, extra) : ''}
+        ${jogo.extra ? campo('extra', jogo.extra.nome, extra) : ''}${jogo.arma ? campo('arma', `${jogo.arma.nome} (${t.arma})`, arma) : ''}
         <button id="fechar-faixa" class="leve" data-acao="editar" data-jogo="${jogo.id}">${t.fechar}</button>
         <small>${t.saldoDica}</small>
       </div>`;
@@ -271,7 +272,7 @@ export function telaPulls(ctx) {
       <section class="previsao">
         <header>${etiqueta(jogo)}<h2>${jogo.nome}</h2></header>
         <p class="total"><strong>${p.noFim}</strong> ${t.noFim}</p>
-        <p class="sub">${t.hoje(emPulls(p.hoje, estado.idioma))}. ${t.patchAcaba(p.patch.nome, duracao(p.patch.fim - agora))}${p.patch.previsto ? ` (${t.dataPrevista})` : ''}</p>
+        <p class="sub">${t.hoje(emPulls(p.hoje, estado.idioma))}. ${t.patchAcaba(p.patch.nome, duracao(p.patch.fim - agora))}${p.patch.previsto ? ` (${t.dataPrevista})` : ''}${p.arma ? `. ${t.maisArma(n(p.arma))}` : ''}</p>
 
         ${banners.length ? `<div class="banners"><h3>Banners</h3><ul>${banners.map(banner).join('')}</ul></div>` : ''}
 
