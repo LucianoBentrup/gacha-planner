@@ -1,6 +1,6 @@
 const TEXTOS = {
   pt: {
-    prazos: 'Prazos', eventos: 'Eventos', pulls: 'Pulls', ajustes: 'Ajustes',
+    prazos: 'Prazos', eventos: 'Eventos', pulls: 'Pulls', ajustes: 'Config',
     quaisJogos: 'Quais você joga?',
     quaisJogosDica: 'Só os marcados aparecem no site. Dá pra mudar depois.',
     servidor: 'Servidor',
@@ -12,7 +12,7 @@ const TEXTOS = {
     nadaLogo: 'Nada fecha nos próximos 3 dias.',
     nadaPendente: 'Nada pendente nos seus jogos.',
     semEventos: 'Nenhum evento aberto agora.',
-    semJogos: 'Escolha pelo menos um jogo em Ajustes.',
+    semJogos: 'Escolha pelo menos um jogo na Config.',
     semPrazo: 'sem prazo', semData: 'prazo não divulgado',
     agenda: 'Pôr na agenda',
     agendaTitulo: (nome, jogo) => `${nome} (${jogo}) está acabando`,
