@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { jogoPorId } from '../js/jogos.js';
 import { instante, semanaDoJogo } from '../js/tempo.js';
-import { eventosDoJogo, preverPulls } from '../js/conta.js';
+import { diasPossiveis, eventosDoJogo, premioPorDia, preverPulls, trocarMarca } from '../js/conta.js';
 
 const dados = JSON.parse(readFileSync(new URL('./zzz-exemplo.json', import.meta.url)));
 const zzz = jogoPorId('zzz');
@@ -40,6 +40,7 @@ test('endgame se repete a cada ciclo até o fim do patch', () => {
 test('previsão soma saldo, 14 diárias e eventos pendentes', () => {
   const p = prever();
   assert.equal(p.hoje, 12);
+  assert.equal(prever({ saldo: 1680 }).hoje, 12.5);
   assert.equal(p.falta.diarias, 840);
   assert.equal(p.falta.eventos, 2000 + 2 * 300 + 2 * 780);
   assert.equal(p.noFim, Math.floor((1600 + 840 + 4160) / 160) + 2);
@@ -78,4 +79,52 @@ test('semanais contam a partir do próximo reset', () => {
   const p = prever({ semanaisFora: ['ridu'] });
   assert.equal(p.semanasFaltam, 2);
   assert.equal(p.falta.semanais, 320);
+});
+
+const tem = (c, evento, marca) => {
+  const p = preverPulls(zzz, { ...dados, eventos: [], endgame: [] }, c, [{ ...evento, marca }], AGORA);
+  return [p.tem.moeda, p.tem.tiros];
+};
+const FESTA = { nome: 'Festa', valor: 300, inicio: null, fim: AGORA + 9 * UM_DIA };
+const LOGIN = { nome: 'Login', valor: 0, tiros: 10, login: 7, porDia: [1, 1, 2, 1, 1, 1, 3], inicio: null, fim: AGORA + 9 * UM_DIA };
+
+test('marcar soma, desmarcar tira', () => {
+  const marca = { estado: 'feito', em: AGORA + 1 };
+  const marcado = trocarMarca(conta(), FESTA, marca);
+  assert.deepEqual(tem(marcado, FESTA, marca), [1900, 2]);
+  const voltou = trocarMarca(marcado, { ...FESTA, marca }, undefined);
+  assert.deepEqual(tem(voltou, FESTA), [1600, 2]);
+});
+
+test('quem entra no meio do patch marca o que já fez, corrige o saldo e não conta em dobro', () => {
+  const marca = { estado: 'feito', em: AGORA + 1 };
+  const corrigida = conta({ saldo: 1600, saldoEm: AGORA + 2 });
+  assert.deepEqual(tem(corrigida, FESTA, marca), [1600, 2]);
+  const desmarcada = trocarMarca(corrigida, { ...FESTA, marca }, undefined);
+  assert.deepEqual(tem(desmarcada, FESTA), [1300, 2]);
+  assert.deepEqual(tem(desmarcada, FESTA, { estado: 'feito', em: AGORA + 3 }), [1600, 2]);
+});
+
+test('login soma só os dias marcados, e o resto fica na previsão', () => {
+  const marca = { dias: [AGORA + 1, AGORA + 1, AGORA + 1], em: AGORA + 1 };
+  const p = preverPulls(zzz, { ...dados, semanais: [], diaria: 0 }, conta(), [{ ...LOGIN, marca }], AGORA + 2);
+  assert.deepEqual([p.tem.tiros, p.falta.tiros], [2 + 4, 6]);
+});
+
+test('login marcado antes de existir contagem de dias continua inteiro', () => {
+  assert.deepEqual(tem(conta(), LOGIN, { estado: 'feito', em: AGORA + 1 }), [1600, 12]);
+  assert.deepEqual(tem(conta(), LOGIN, { estado: 'feito', em: AGORA - 1 }), [1600, 2]);
+});
+
+test('quem começa tarde só conta os dias de login que ainda dá pra pegar', () => {
+  const evento = { ...LOGIN, fim: instante('2027-01-01T03:59', -5) };
+  assert.equal(diasPossiveis(evento, -5, AGORA), 3);
+  assert.equal(diasPossiveis({ ...evento, marca: { dias: [AGORA] } }, -5, AGORA), 2);
+  assert.equal(preverPulls(zzz, dados, conta(), [evento], AGORA).falta.tiros, 4);
+});
+
+test('sem prêmio por dia na fonte, divide o total por igual', () => {
+  const dias = premioPorDia({ login: 7, valor: 1600 }).map((dia) => dia.valor);
+  assert.equal(dias.reduce((soma, n) => soma + n), 1600);
+  assert.ok(Math.max(...dias) - Math.min(...dias) <= 1);
 });

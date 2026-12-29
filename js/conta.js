@@ -13,6 +13,55 @@ export function patchAtual({ patch, proximos = [] }, fuso, agora) {
   return { ...atual, seguinte: fila[0]?.nome ?? null };
 }
 
+// Prêmio de cada dia de login. Quando a fonte só dá o total, divide por igual.
+export function premioPorDia({ login, porDia, valor, tiros }) {
+  const campo = tiros ? 'tiros' : 'valor';
+  const total = tiros || valor || 0;
+  if (porDia?.reduce((soma, n) => soma + n, 0) === total) return porDia.map((n) => ({ [campo]: n }));
+  const ate = (dia) => Math.round((total * dia) / login);
+  return Array.from({ length: login }, (_, i) => ({ [campo]: ate(i + 1) - ate(i) }));
+}
+
+// Quando cada dia de login foi marcado. Marcação feita antes de existir contagem de dias vale por todos.
+export const diasMarcados = ({ login, marca }) =>
+  marca?.dias ?? (marca?.estado === 'feito' ? Array(login).fill(marca.em) : []);
+
+// Quantos dias de login ainda dá pra pegar até o prazo.
+export function diasPossiveis(evento, fuso, agora, limite = Infinity) {
+  const fim = Math.min(evento.fim ?? Infinity, limite);
+  if (fim === Infinity) return Infinity;
+  const pegouHoje = diasMarcados(evento).some((em) => diaDoJogo(em, fuso) === diaDoJogo(agora, fuso));
+  const comeco = Math.max(agora, evento.inicio ?? 0);
+  return Math.max(0, diaDoJogo(fim - 1, fuso) - diaDoJogo(comeco, fuso) + (pegouHoje ? 0 : 1));
+}
+
+const somar = (lista) =>
+  lista.reduce((soma, { valor, tiros }) => ({ valor: soma.valor + (valor ?? 0), tiros: soma.tiros + (tiros ?? 0) }), { valor: 0, tiros: 0 });
+
+const ganho = (evento, desde) => {
+  if (evento.login > 1) {
+    const dias = diasMarcados(evento);
+    return somar(premioPorDia(evento).filter((_, i) => dias[i] > desde));
+  }
+  return somar(evento.marca?.estado === 'feito' && evento.marca.em > desde ? [evento] : []);
+};
+
+// O prêmio marcado antes do último saldo digitado já está dentro dele, então desmarcar tira de lá.
+export function trocarMarca(conta, evento, marca) {
+  const dentroDoSaldo = (qual) => {
+    const tudo = ganho({ ...evento, marca: qual }, -1);
+    const depois = ganho({ ...evento, marca: qual }, conta.saldoEm);
+    return { valor: tudo.valor - depois.valor, tiros: tudo.tiros - depois.tiros };
+  };
+  const antes = dentroDoSaldo(evento.marca);
+  const agora = dentroDoSaldo(marca);
+  return {
+    ...conta,
+    saldo: Math.max(0, conta.saldo - antes.valor + agora.valor),
+    tiros: Math.max(0, conta.tiros - antes.tiros + agora.tiros),
+  };
+}
+
 export function eventosDoJogo(jogo, dados, servidor, marcas, agora) {
   const fuso = jogo.servidores[servidor];
   const fimPatch = patchAtual(dados, fuso, agora).fim;
@@ -58,20 +107,25 @@ export function preverPulls(jogo, dados, conta, eventos, agora) {
     ? diasPassados - perdidos
     : Object.values(conta.diasMarcados).filter((quando) => quando > conta.saldoEm).length;
 
-  // O que foi feito antes do último saldo digitado já está dentro dele.
-  const feitos = eventos.filter((e) => e.marca?.estado === 'feito' && e.marca.em > conta.saldoEm);
-  const pendentes = eventos.filter((e) => !e.marca && !e.venceu && (e.inicio === null || e.inicio < fimPatch));
-  const somar = (lista, campo) => lista.reduce((soma, e) => soma + (e[campo] ?? 0), 0);
+  const feito = somar(eventos.map((e) => ganho(e, conta.saldoEm)));
+  const pendentes = eventos.filter((e) => !e.marca?.estado && !e.venceu && (e.inicio === null || e.inicio < fimPatch));
+  const aGanhar = somar(
+    pendentes.flatMap((e) => {
+      if (!(e.login > 1)) return [e];
+      const pegos = diasMarcados(e).length;
+      return premioPorDia(e).slice(pegos, pegos + diasPossiveis(e, fuso, agora, fimPatch));
+    }),
+  );
 
   const tem = {
-    moeda: conta.saldo + diasFeitos * dados.diaria + semanasPassadas * porSemana + somar(feitos, 'valor'),
-    tiros: conta.tiros + somar(feitos, 'tiros'),
+    moeda: conta.saldo + diasFeitos * dados.diaria + semanasPassadas * porSemana + feito.valor,
+    tiros: conta.tiros + feito.tiros,
   };
   const falta = {
     diarias: conta.diariaAuto ? diasPrevistos * dados.diaria : 0,
     semanais: semanasFaltam * porSemana,
-    eventos: somar(pendentes, 'valor'),
-    tiros: somar(pendentes, 'tiros'),
+    eventos: aGanhar.valor,
+    tiros: aGanhar.tiros,
   };
   const moedaNoFim = tem.moeda + falta.diarias + falta.semanais + falta.eventos;
 
@@ -79,7 +133,7 @@ export function preverPulls(jogo, dados, conta, eventos, agora) {
     tem,
     falta,
     hoje: emPulls(tem.moeda, tem.tiros, jogo),
-    noFim: emPulls(moedaNoFim, tem.tiros + falta.tiros, jogo),
+    noFim: Math.floor(emPulls(moedaNoFim, tem.tiros + falta.tiros, jogo)),
     diasPrevistos,
     semanasFaltam,
     patch,
@@ -89,4 +143,4 @@ export function preverPulls(jogo, dados, conta, eventos, agora) {
   };
 }
 
-const emPulls = (moeda, tiros, jogo) => Math.max(0, Math.floor(moeda / jogo.custo)) + tiros;
+const emPulls = (moeda, tiros, jogo) => Math.max(0, moeda / jogo.custo) + tiros;

@@ -42,6 +42,12 @@ export function gravarEstado(estado) {
   }
 }
 
+const lerMarca = ({ estado, em, dias }) => ({
+  ...(['feito', 'pulado'].includes(estado) && { estado }),
+  ...(Array.isArray(dias) && { dias: dias.map((dia) => Number(dia) || 0) }),
+  em: Number(em) || 0,
+});
+
 export function validar(texto) {
   let lido;
   try {
@@ -51,7 +57,12 @@ export function validar(texto) {
   }
   if (lido?.versao !== VERSAO || !lido.jogos || !lido.marcas) return null;
 
-  const estado = { ...vazio(), idioma: lido.idioma === 'en' ? 'en' : 'pt', marcas: { ...lido.marcas } };
+  const marcas = Object.entries(lido.marcas).filter(([, marca]) => marca);
+  const estado = {
+    ...vazio(),
+    idioma: lido.idioma === 'en' ? 'en' : 'pt',
+    marcas: Object.fromEntries(marcas.map(([chave, marca]) => [chave, lerMarca(marca)])),
+  };
   for (const { id, servidores } of JOGOS) {
     if (!lido.jogos[id]) continue;
     const conta = { ...contaNova(id), ...lido.jogos[id] };
