@@ -1,0 +1,34 @@
+# Gacha Planner
+
+por Fairexd Labs
+
+Administra vários gachas num lugar só: o que fecha primeiro, o que já fiz e quantos pulls vou ter no fim do patch. Não é calculadora de conta nem de build.
+
+Jogos: Zenless Zone Zero, Honkai: Star Rail, Silver Palace, Arknights: Endfield e Wuthering Waves. Em português e inglês. Sem login: o que você marca fica só no seu navegador, e dá pra exportar.
+
+## Rodar
+
+Não tem build nem dependência. Qualquer servidor de arquivos serve:
+
+    python3 -m http.server
+
+`npm test` confere a conta dos pulls e a leitura das fontes (Node 22).
+
+## Dados
+
+Cada jogo tem um arquivo em `dados/`. O workflow `dados` roda `npm run dados` a cada 6 horas e só faz commit quando algum evento mudou. Se uma fonte falhar, o arquivo daquele jogo fica como estava.
+
+- Data sem fuso é a hora do servidor do jogador; com fuso, vale igual pra todo mundo.
+- `valor` nulo é prêmio que ainda não consegui confirmar, e fica fora da conta. Prêmio já preenchido não é trocado: se a fonte discordar, o log avisa.
+- `proximos`: próximos patches já conhecidos. Sem data de fim, o site estima 42 dias.
+- `ignorar`: nomes que a fonte traz e não interessam, tipo evento de drop em dobro.
+- `ciclo`: endgame que repete a cada tantos dias.
+
+## Fontes
+
+- ZZZ e Star Rail: [api.ennead.cc](https://api.ennead.cc)
+- Silver Palace: avisos do jogo, arquivados em [silver-palace-api-archive](https://github.com/daydreamer-json/silver-palace-api-archive)
+- Endfield: [notícias oficiais](https://endfield.gryphline.com/en-us/news) pras datas, [EndSync](https://endsync.vercel.app) pros prêmios
+- Wuthering Waves: [Wuthering Waves Wiki](https://wutheringwaves.wiki.gg), sob [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), com as datas reunidas pelo [gacha-events](https://github.com/AureusX-io/gacha-events)
+
+Projeto de fã, sem ligação com as empresas dos jogos. Nomes e artes são dos donos.
