@@ -142,12 +142,14 @@ export function preverPulls(jogo, dados, conta, eventos, agora) {
     eventos: aGanhar.valor,
     tiros: aGanhar.tiros,
   };
-  const moedaNoFim = tem.moeda + falta.diarias + falta.semanais + falta.eventos;
+  const extra = conta.extra * (jogo.extra?.vale ?? 0);
+  const moedaNoFim = tem.moeda + extra + falta.diarias + falta.semanais + falta.eventos;
 
   return {
     tem,
     falta,
-    hoje: emPulls(tem.moeda, tem.tiros, jogo),
+    extra,
+    hoje: emPulls(tem.moeda + extra, tem.tiros, jogo),
     noFim: Math.floor(emPulls(moedaNoFim, tem.tiros + falta.tiros, jogo)),
     diasPrevistos,
     semanasFaltam,

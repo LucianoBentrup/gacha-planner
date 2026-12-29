@@ -11,7 +11,7 @@ const AGORA = Date.parse('2026-12-29T13:30-03:00');
 const UM_DIA = 24 * 3600e3;
 
 const conta = (mudancas) => ({
-  servidor: 'america', saldo: 1600, tiros: 2, saldoEm: AGORA, diariaAuto: true,
+  servidor: 'america', saldo: 1600, tiros: 2, extra: 0, saldoEm: AGORA, diariaAuto: true,
   diasPerdidos: 0, diasMarcados: {}, semanaisFora: ['ridu', 'hollow'], ...mudancas,
 });
 const prever = (mudancas, marcas = {}, agora = AGORA) => {
@@ -140,4 +140,10 @@ test('banners com a mesma data ficam juntos, sem os que acabaram, e os abertos v
   ];
   const lidos = bannersDoJogo({ servidores: { asia: 8 } }, { banners }, 'asia', Date.parse('2026-12-29T12:00Z'));
   assert.deepEqual(lidos.map(({ nomes, armas }) => [nomes, armas]), [[['Um', 'Dois'], ['Arma']], [['Collab'], []], [['Depois'], []]]);
+});
+
+test('Origeometry entra nos pulls a 75 de Oroberyl', () => {
+  const vazio = { patch: { fim: '2027-01-07T06:00+08:00' }, diaria: 0, semanais: [] };
+  const endfield = preverPulls(jogoPorId('endfield'), vazio, conta({ servidor: 'asia', saldo: 500, tiros: 0, extra: 20 }), [], AGORA);
+  assert.deepEqual([endfield.hoje, endfield.noFim], [4, 4]);
 });

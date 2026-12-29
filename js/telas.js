@@ -64,18 +64,26 @@ export function faixa(ctx) {
 
   const saldo = (jogo) => {
     const { hoje, tem } = previsaoDe(jogo, ctx);
+    const { extra } = estado.jogos[jogo.id];
     const mudou = variacao[jogo.id];
     return `
       <button id="faixa-${jogo.id}" class="saldo" data-acao="editar" data-jogo="${jogo.id}" aria-expanded="${jogo.id === editando}" title="${t.corrigir(jogo.nome)}">
         ${etiqueta(jogo)}
         <strong>${emPulls(hoje, estado.idioma)}</strong>
         <span class="${mudou ? 'mudou' : ''}">${mudou ? `${mudou > 0 ? '+' : '−'}${n(Math.abs(mudou))}` : 'pulls'}</span>
-        <small>${n(tem.moeda)} ${jogo.moeda}<br>${tem.tiros} ${jogo.tiro}</small>
+        <small>${[
+          `${n(tem.moeda)} ${jogo.moeda}`,
+          `${tem.tiros} ${jogo.tiro}`,
+          jogo.extra && extra && `${n(extra)} ${jogo.extra.nome}`,
+        ]
+          .filter(Boolean)
+          .join('<br>')}</small>
       </button>`;
   };
 
   const editor = (jogo) => {
     const { tem } = previsaoDe(jogo, ctx);
+    const { extra } = estado.jogos[jogo.id];
     const campo = (qual, rotulo, valor) => `
       <label for="${qual}-${jogo.id}">${rotulo}
         <input id="${qual}-${jogo.id}" data-campo="${qual}" data-jogo="${jogo.id}" type="number" inputmode="numeric" min="0" step="1" value="${valor}">
@@ -83,6 +91,7 @@ export function faixa(ctx) {
     return `
       <div class="editor">
         ${campo('saldo', jogo.moeda, tem.moeda)}${campo('tiros', jogo.tiro, tem.tiros)}
+        ${jogo.extra ? campo('extra', jogo.extra.nome, extra) : ''}
         <button id="fechar-faixa" class="leve" data-acao="editar" data-jogo="${jogo.id}">${t.fechar}</button>
         <small>${t.saldoDica}</small>
       </div>`;
@@ -268,6 +277,7 @@ export function telaPulls(ctx) {
 
         <table>
           ${linha(t.jaTem, '', n(p.tem.moeda))}
+          ${p.extra ? linha(jogo.extra.nome, n(conta.extra), `+${n(p.extra)}`) : ''}
           ${conta.diariaAuto ? linha(t.diarias, t.dias(p.diasPrevistos), `+${n(p.falta.diarias)}`) : ''}
           ${linha(t.semanais, t.semanas(p.semanasFaltam), `+${n(p.falta.semanais)}`)}
           ${linha(t.eventosEndgame, t.pendentes(p.pendentes), `+${n(p.falta.eventos)}`)}

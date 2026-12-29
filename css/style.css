@@ -95,16 +95,13 @@ nav button[aria-current] { border-color: var(--texto); color: var(--texto); }
 .saldo > .mudou:last-of-type { color: var(--subiu); font-size: 15px; font-weight: 700; }
 .saldo small { width: 100%; }
 .editor {
-  display: grid;
-  grid-template-columns: 1fr 1fr auto;
-  align-items: end;
-  gap: 8px 12px;
   max-width: 1120px;
   margin-inline: auto;
   padding: 4px 16px 12px;
 }
-.editor label { display: grid; gap: 4px; color: var(--fraco); font-size: 14px; }
-.editor small { grid-column: 1 / -1; }
+.editor { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 12px; }
+.editor label { flex: 1 1 130px; display: grid; gap: 4px; color: var(--fraco); font-size: 14px; }
+.editor small { width: 100%; }
 
 main { display: grid; gap: 28px; padding-block: 24px 48px; }
 main > section { display: grid; gap: 12px; }
@@ -242,8 +239,7 @@ main > section > button { justify-self: start; }
   .saldo strong { font-size: 17px; line-height: 1.3; }
   .saldo > span:last-of-type { font-size: 12px; line-height: 1.2; }
   .saldo small, .lista .quando small { display: none; }
-  .editor { grid-template-columns: 1fr 1fr; }
-  .editor button { grid-column: 1 / -1; }
+  .editor button { width: 100%; }
   .servidor span { display: none; }
   .logo { margin-inline: -8px; padding: 12px 8px 4px; }
   .arte:not(:has(img)) { height: 6px; aspect-ratio: auto; }
