@@ -1,24 +1,12 @@
 import { patchAtual } from '../../js/conta.js';
 import { instante } from '../../js/tempo.js';
-import { quantidade, secao } from '../premios.js';
+import { paraLinhas, quantidade, secao } from '../premios.js';
 
 const API = 'https://web-news.gryphline.com/api/bulletin';
 const CANAL = 'lang=en-us&code=arknights_endfield_official';
 
 const TITULO = /^\[(.+)\] Version (Update Notes|Pre-Download & Update Notice)$/;
 const DATA = /([A-Z][a-z]{2})[a-z]*\.? (\d{1,2}), (\d{4}) at (\d{1,2}:\d\d)/g;
-
-const paraLinhas = (html) =>
-  html
-    .replace(/<br\s*\/?>|<\/(p|li|div|h\d)>/g, '\n')
-    .replace(/<[^>]*>/g, '')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&#39;/g, "'")
-    .replace(/&quot;/g, '"')
-    .replace(/&amp;/g, '&')
-    .split('\n')
-    .map((linha) => linha.trim())
-    .filter(Boolean);
 
 const datas = (texto = '') =>
   [...texto.matchAll(DATA)].map(([, mes, dia, ano, hora]) => new Date(`${mes} ${dia}, ${ano} ${hora} UTC`).toISOString().slice(0, 16));

@@ -1,12 +1,19 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { setTimeout as esperar } from 'node:timers/promises';
 import { achar, ignorado, mesclar } from './mesclar.js';
-import { zzz, starRail } from './fontes/hoyo.js';
+import { zzz, zzzAnuncio, starRail } from './fontes/hoyo.js';
 import { silverPalace } from './fontes/silver-palace.js';
 import { endfield } from './fontes/endfield.js';
 import { wuthering } from './fontes/wuthering.js';
 
-const FONTES = { zzz, hsr: starRail, 'silver-palace': silverPalace, endfield, 'wuthering-waves': wuthering };
+const FONTES = [
+  ['zzz', zzz],
+  ['zzz', zzzAnuncio, 'anúncio da versão'],
+  ['hsr', starRail],
+  ['silver-palace', silverPalace],
+  ['endfield', endfield],
+  ['wuthering-waves', wuthering],
+];
 
 const AGENTE = 'GachaPlanner/1.0 (fan project)';
 
@@ -21,7 +28,7 @@ const baixarJson = async (url) => (await baixar(url)).json();
 // Só abre a página de quem ainda está sem prêmio, uma por segundo.
 async function completarPremios(eventos, dados, premio) {
   for (const evento of eventos) {
-    const atual = achar(dados, evento);
+    const atual = achar(dados, evento, Date.now());
     if (!evento.pagina || ignorado(dados, evento) || (atual && atual.valor !== null)) continue;
     await esperar(1000);
     try {
@@ -33,7 +40,8 @@ async function completarPremios(eventos, dados, premio) {
   }
 }
 
-for (const [id, { url, ler, premio }] of Object.entries(FONTES)) {
+for (const [id, { url, ler, premio }, detalhe] of FONTES) {
+  const nome = detalhe ? `${id} (${detalhe})` : id;
   const arquivo = new URL(`../dados/${id}.json`, import.meta.url);
   const dados = JSON.parse(await readFile(arquivo));
   try {
@@ -47,10 +55,10 @@ for (const [id, { url, ler, premio }] of Object.entries(FONTES)) {
       dados.atualizado = new Date().toISOString().slice(0, 10);
       await writeFile(arquivo, JSON.stringify(dados, null, 2) + '\n');
     }
-    console.log([`${id}: ok, ${mudou ? 'mudou' : 'nada novo'}`, ...avisos].join('\n  '));
+    console.log([`${nome}: ok, ${mudou ? 'mudou' : 'nada novo'}`, ...avisos].join('\n  '));
   } catch (erro) {
     // O arquivo fica como estava, pra uma fonte fora do ar não apagar o que já tem.
-    console.error(`${id}: falhou, ${erro.message}`);
+    console.error(`${nome}: falhou, ${erro.message}`);
     process.exitCode = 1;
   }
 }

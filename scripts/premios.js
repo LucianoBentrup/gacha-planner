@@ -19,3 +19,16 @@ export function quantidade(achado) {
   const n = Number(achado?.[1].replaceAll(',', ''));
   return n > 0 && n <= LIMITE ? n : undefined;
 }
+
+// Um parágrafo por linha.
+export const paraLinhas = (html) =>
+  html
+    .replace(/<br\s*\/?>|<\/(p|li|div|h\d)>/g, '\n')
+    .replace(/<[^>]*>/g, '')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&#39;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, '&')
+    .split('\n')
+    .map((linha) => linha.trim())
+    .filter(Boolean);

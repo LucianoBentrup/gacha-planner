@@ -27,7 +27,7 @@ Cada jogo tem um arquivo em `dados/`. O workflow `dados` roda `npm run dados` a 
 
 ## Fontes
 
-- ZZZ e Star Rail: [api.ennead.cc](https://api.ennead.cc)
+- ZZZ e Star Rail: [api.ennead.cc](https://api.ennead.cc), e os logins do ZZZ no [anúncio oficial de cada versão](https://zenless.hoyoverse.com/en-us/news)
 - Silver Palace: avisos do jogo, arquivados em [silver-palace-api-archive](https://github.com/daydreamer-json/silver-palace-api-archive)
 - Endfield: [notícias oficiais](https://endfield.gryphline.com/en-us/news) pras datas, [EndSync](https://endsync.vercel.app) pros prêmios
 - Wuthering Waves: [Wuthering Waves Wiki](https://wutheringwaves.wiki.gg), sob [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), com as datas reunidas pelo [gacha-events](https://github.com/AureusX-io/gacha-events)

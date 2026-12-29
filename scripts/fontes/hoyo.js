@@ -1,3 +1,5 @@
+import { paraLinhas, quantidade } from '../premios.js';
+
 const API = 'https://api.ennead.cc/mihoyo';
 const MODOS = { ChallengeTypeStory: 'Pure Fiction', ChallengeTypeChasm: 'Memory of Chaos', ChallengeTypeBoss: 'Apocalyptic Shadow' };
 
@@ -33,6 +35,51 @@ export const zzz = {
   }),
 };
 
+const CANAL = 'https://sg-public-api-static.hoyoverse.com/content_v2_user/app/3e9196a4b9274bd7/getContentList';
+const DATA = /(\d{4})\/(\d\d)\/(\d\d) (\d\d:\d\d) \((server time|UTC\+8)\)/;
+
+function data(texto = '') {
+  const [, ano, mes, dia, hora, fuso] = texto.match(DATA) ?? [];
+  return ano && `${ano}-${mes}-${dia}T${hora}${fuso === 'UTC+8' ? '+08:00' : ''}`;
+}
+
+function lerAnuncio(linhas, fimDaVersao) {
+  const eventos = [];
+  for (const linha of linhas) {
+    const nome = linha.match(/^• (.+)$/)?.[1];
+    if (nome) eventos.push({ nome, texto: '' });
+    else if (eventos.length) eventos.at(-1).texto += `${linha}\n`;
+  }
+  return eventos.flatMap(({ nome, texto }) => {
+    const [inicio, fim] = (texto.match(/Event Duration: (.+)/)?.[1] ?? '').split(' – ');
+    const prazo = /^End of Version/.test(fim) ? fimDaVersao : data(fim);
+    const login = Number(texto.match(/Log in for a total of (\d+) days/)?.[1]) || undefined;
+    if (!prazo || /top-up/i.test(texto) || !(login || /Polychrome|Encrypted Master Tape/.test(texto))) return [];
+    const valor = quantidade(texto.match(/Polychrome ×([\d,]+)/));
+    const tiros = quantidade(texto.match(/Encrypted Master Tape ×(\d+)/));
+    // Fora do login, o anúncio só cita um teto ou uma parte do prêmio.
+    return { nome, inicio: data(inicio), fim: prazo, login, ...(login && { valor: valor ?? 0, tiros }) };
+  });
+}
+
+// A API não traz os logins, e o anúncio oficial de cada versão traz.
+export const zzzAnuncio = {
+  url: `${CANAL}?iPage=1&iPageSize=50&sLangKey=en-us&iChanId=296`,
+  ler({ data: { list } }) {
+    const anuncio = list
+      .filter(({ sTitle }) => /^Version [\d.]+ .*Update Announcement$/.test(sTitle))
+      .sort((a, b) => b.dtStartTime.localeCompare(a.dtStartTime))[0];
+    if (!anuncio) throw new Error('sem o anúncio da versão');
+    const novos = anuncio.sContent.split(/<h[34]\b[^>]*>/).find((parte) => /^[^<]*New Events/.test(parte)) ?? '';
+    const patchFim = data(anuncio.sContent.match(/ending on ([^<]+)/)?.[1]);
+    return {
+      eventos: lerAnuncio(paraLinhas(novos), patchFim),
+      patch: anuncio.sTitle.match(/[\d.]+/)[0],
+      patchFim,
+    };
+  },
+};
+
 export const starRail = {
   url: `${API}/starrail/calendar`,
   ler: ({ events, challenges }) => ({
@@ -43,6 +90,7 @@ export const starRail = {
           ...evento(e, FUSO.hsr),
           valor: premio(e.rewards, 'Stellar Jade') ?? (premio(e.rewards, 'Star Rail Special Pass') && 0),
           tiros: premio(e.rewards, 'Star Rail Special Pass'),
+          login: e.type_name === 'ActivityTypeSign' ? 7 : undefined,
         })),
       ...challenges
         .filter((c) => c.type_name in MODOS)

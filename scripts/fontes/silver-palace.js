@@ -23,6 +23,7 @@ function evento(texto, titulo) {
     fim: `${ano}-${mes}-${dia}T${hora}${fuso === 'UTC+8' ? '+08:00' : ''}`,
     valor: valor ?? (tiros && 0),
     tiros,
+    login: Number(texto.match(/(\d+) cumulative days of logins/)?.[1]) || undefined,
   };
 }
 

@@ -7,24 +7,33 @@ const emMs = (data) => Date.parse(/(Z|[+-]\d\d:\d\d)$/.test(data) ? data : `${da
 
 export const ignorado = (dados, { nome }) => (dados.ignorar ?? []).some((outro) => igual(outro) === igual(nome));
 
-export const achar = (dados, lido) =>
-  [...dados.eventos, ...dados.endgame].find((e) => e.id === lido.id || igual(e.nome) === igual(lido.nome));
+// Evento que volta com o mesmo nome é outra edição: quem marcou a passada não fez a nova.
+const outraEdicao = (atual, lido, agora) =>
+  !atual.ciclo && atual.fim && lido.fim && emMs(atual.fim) <= agora && emMs(lido.fim) > agora;
+
+export const achar = (dados, lido, agora) =>
+  [...dados.eventos, ...dados.endgame].find(
+    (e) => e.id === lido.id || (igual(e.nome) === igual(lido.nome) && !outraEdicao(e, lido, agora)),
+  );
 
 // A data vem da fonte. O prêmio só preenche o que está vazio: se discordar do que já tem, avisa em vez de trocar.
-export function mesclar(dados, { eventos, patchFim }, agora) {
+export function mesclar(dados, { eventos, patch, patchFim }, agora) {
   const avisos = [];
 
   for (const { endgame, pagina, ...lido } of eventos) {
     if (ignorado(dados, lido) || (lido.fim && !DATA.test(lido.fim))) continue;
     if (lido.imagem && !lido.imagem.startsWith('https://')) delete lido.imagem;
 
-    const atual = achar(dados, lido);
+    const atual = achar(dados, lido, agora);
     if (!atual) {
-      dados[endgame ? 'endgame' : 'eventos'].push({ id: slug(lido.nome), ...lido, valor: lido.valor ?? null });
+      const passada = [...dados.eventos, ...dados.endgame].find((e) => igual(e.nome) === igual(lido.nome));
+      const id = passada ? `${slug(lido.nome)}-${lido.fim.slice(0, 10)}` : slug(lido.nome);
+      const novo = { id, login: passada?.login, porDia: passada?.porDia, ...lido, valor: lido.valor ?? null };
+      dados[endgame ? 'endgame' : 'eventos'].push(novo);
       avisos.push(`novo: ${lido.nome}`);
       continue;
     }
-    for (const campo of ['inicio', 'fim', 'imagem']) atual[campo] = lido[campo] ?? atual[campo];
+    for (const campo of ['inicio', 'fim', 'imagem', 'login']) atual[campo] = lido[campo] ?? atual[campo];
     if (lido.valor !== undefined) {
       if (atual.valor === null) Object.assign(atual, { valor: lido.valor, tiros: lido.tiros });
       else if (atual.valor !== lido.valor || atual.tiros !== lido.tiros) {
@@ -42,6 +51,10 @@ export function mesclar(dados, { eventos, patchFim }, agora) {
   for (const lista of ['eventos', 'endgame']) {
     dados[lista] = dados[lista].filter((e) => !e.fim || e.ciclo || emMs(e.fim) > agora - 45 * DIA);
   }
-  if (patchFim) dados.patch = { nome: dados.patch.nome, fim: patchFim };
+  if (patchFim) {
+    // O patch cadastrado já acabou, então essa data é do seguinte.
+    if (emMs(dados.patch.fim) <= agora) dados.patch = dados.proximos?.shift() ?? {};
+    dados.patch = { nome: patch ?? dados.patch.nome ?? null, fim: patchFim };
+  }
   return avisos;
 }
