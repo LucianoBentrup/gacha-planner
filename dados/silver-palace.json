@@ -50,7 +50,17 @@
       "nome": "Opening Sign In",
       "fim": "2027-01-24T03:59",
       "valor": 0,
-      "tiros": 10
+      "tiros": 10,
+      "login": 7,
+      "porDia": [
+        1,
+        2,
+        1,
+        1,
+        2,
+        1,
+        2
+      ]
     },
     {
       "id": "burned-to-cinders",
@@ -74,7 +84,24 @@
       "id": "fortnight",
       "nome": "Fortnight of Deduction",
       "valor": 0,
-      "tiros": 10
+      "tiros": 10,
+      "login": 14,
+      "porDia": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        5,
+        2,
+        0
+      ]
     },
     {
       "id": "tale-of-growth",
@@ -113,7 +140,8 @@
     {
       "id": "starlight-gleaning",
       "nome": "Starlight Gleaning",
-      "fim": "2027-01-25T05:59+08:00"
+      "fim": "2027-01-25T05:59+08:00",
+      "valor": null
     }
   ],
   "endgame": [
@@ -160,6 +188,7 @@
     "https://gakuzengacha.com/silver/events",
     "https://www.icy-veins.com/silver-palace/banners",
     "https://github.com/daydreamer-json/silver-palace-api-archive",
-    "https://silverpalacelab.com/events/"
+    "https://silverpalacelab.com/events/",
+    "https://allthings.how/silver-palace-free-pulls-where-to-get-all-137-free-shots/"
   ]
 }

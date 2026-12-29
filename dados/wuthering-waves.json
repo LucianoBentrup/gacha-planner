@@ -31,7 +31,8 @@
       "inicio": "2026-12-22T11:00+08:00",
       "fim": "2027-02-01T03:59",
       "valor": 0,
-      "tiros": 5
+      "tiros": 5,
+      "login": 7
     },
     {
       "id": "invitation",
@@ -65,7 +66,8 @@
       "nome": "Dream in the Shell",
       "inicio": "2027-01-14T10:00",
       "fim": "2027-02-01T03:59",
-      "valor": 800
+      "valor": 800,
+      "login": 5
     },
     {
       "id": "sync-simulation",
@@ -151,7 +153,8 @@
     "https://www.wuwabuild.com/pull-count",
     "https://www.wuwabuild.com/endgame",
     "https://game8.co/games/Wuthering-Waves/archives/568117",
-    "https://github.com/AureusX-io/gacha-events"
+    "https://github.com/AureusX-io/gacha-events",
+    "https://www.theclick.gg/wuthering-waves-4-0-free-astrite/"
   ],
   "ignorar": [
     "Bountiful Crescendo",

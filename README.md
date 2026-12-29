@@ -23,6 +23,7 @@ Cada jogo tem um arquivo em `dados/`. O workflow `dados` roda `npm run dados` a 
 - `proximos`: próximos patches já conhecidos. Sem data de fim, o site estima 42 dias.
 - `ignorar`: nomes que a fonte traz e não interessam, tipo evento de drop em dobro.
 - `ciclo`: endgame que repete a cada tantos dias.
+- `login`: quantos dias de login o evento pede. `porDia` é o prêmio de cada dia; sem ele, o total é dividido por igual.
 
 ## Fontes
 

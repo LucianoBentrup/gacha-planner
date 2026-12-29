@@ -58,28 +58,40 @@
       "nome": "All-New Program",
       "fim": "2027-01-12T03:59",
       "valor": 0,
-      "tiros": 10
+      "tiros": 10,
+      "login": 7,
+      "porDia": [
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        3
+      ]
     },
     {
       "id": "unbelievable-heart",
       "nome": "Unbelievable Heart!",
       "inicio": "2026-12-16T10:00",
       "fim": "2027-01-04T03:59",
-      "valor": null
+      "valor": 420
     },
     {
       "id": "starbound-rendezvous",
       "nome": "Starbound Rendezvous",
       "inicio": "2026-12-23T10:00",
       "fim": "2027-01-12T03:59",
-      "valor": 240
+      "valor": 240,
+      "login": 7
     },
     {
       "id": "surprises-are-on-the-way",
       "nome": "Surprises Are on the Way",
       "inicio": "2027-01-01T10:00",
       "fim": "2027-01-12T03:59",
-      "valor": 1600
+      "valor": 1600,
+      "login": 7
     },
     {
       "id": "enter-the-knight",
@@ -92,6 +104,20 @@
       "nome": "Enigma of the Labyrinth: Auction Tycoon",
       "fim": "2027-01-13T05:59+08:00",
       "valor": null
+    },
+    {
+      "id": "en-nah-into-your-lap",
+      "nome": "\"En-Nah\" Into Your Lap",
+      "inicio": "2026-12-23T10:00",
+      "fim": "2027-01-12T03:59",
+      "valor": 0,
+      "login": 7
+    },
+    {
+      "id": "special-visitor",
+      "nome": "Special Visitor",
+      "fim": "2027-02-24T05:59+08:00",
+      "valor": 0
     }
   ],
   "endgame": [
@@ -123,9 +149,15 @@
   "atualizado": "2026-12-29",
   "fontes": [
     "https://api.ennead.cc/mihoyo/zenless/calendar",
+    "https://zenless.hoyoverse.com/en-us/news/167559",
     "https://timesaver.gg/blog/zzz-polychrome-farming",
     "https://timesaver.gg/blog/zzz-3-5",
     "https://www.theclick.gg/zenless-zone-zero-3-4-events-and-rewards/",
-    "https://www.icy-veins.com/zenless-zone-zero/annihilation-simulacrum"
+    "https://www.icy-veins.com/zenless-zone-zero/annihilation-simulacrum",
+    "https://gamemarket.gg/news/zenless-zone-zero/what-zzz-events-are-live-right-now-dates-rewards-and-deadlines",
+    "https://www.icy-veins.com/zenless-zone-zero/all-new-program-event"
+  ],
+  "ignorar": [
+    "Return to Ridu: Dreams Reborn"
   ]
 }

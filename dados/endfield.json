@@ -86,7 +86,8 @@
       "inicio": "2027-01-07T12:00+08:00",
       "semData": true,
       "valor": 2000,
-      "previsto": true
+      "previsto": true,
+      "login": 1
     },
     {
       "id": "anniversary-gifts",
@@ -94,7 +95,8 @@
       "inicio": "2027-01-07T12:00+08:00",
       "semData": true,
       "valor": 3000,
-      "previsto": true
+      "previsto": true,
+      "login": 1
     },
     {
       "id": "fortune",
