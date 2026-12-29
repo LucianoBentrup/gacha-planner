@@ -1,0 +1,55 @@
+import { readFile, writeFile } from 'node:fs/promises';
+import { setTimeout as esperar } from 'node:timers/promises';
+import { achar, ignorado, mesclar } from './mesclar.js';
+import { zzz, starRail } from './fontes/hoyo.js';
+import { silverPalace } from './fontes/silver-palace.js';
+import { endfield } from './fontes/endfield.js';
+import { wuthering } from './fontes/wuthering.js';
+
+const FONTES = { zzz, hsr: starRail, 'silver-palace': silverPalace, endfield, 'wuthering-waves': wuthering };
+
+const AGENTE = 'GachaPlanner/1.0 (fan project)';
+
+async function baixar(url) {
+  const resposta = await fetch(url, { headers: { 'User-Agent': AGENTE }, signal: AbortSignal.timeout(30_000) });
+  if (!resposta.ok) throw new Error(`${resposta.status} em ${url}`);
+  return resposta;
+}
+
+const baixarJson = async (url) => (await baixar(url)).json();
+
+// Só abre a página de quem ainda está sem prêmio, uma por segundo.
+async function completarPremios(eventos, dados, premio) {
+  for (const evento of eventos) {
+    const atual = achar(dados, evento);
+    if (!evento.pagina || ignorado(dados, evento) || (atual && atual.valor !== null)) continue;
+    await esperar(1000);
+    try {
+      Object.assign(evento, premio(await (await baixar(evento.pagina)).text(), evento));
+    } catch (erro) {
+      console.log(`  sem prêmio pra ${evento.nome}: ${erro.message}`);
+    }
+  }
+}
+
+for (const [id, { url, ler, premio }] of Object.entries(FONTES)) {
+  const arquivo = new URL(`../dados/${id}.json`, import.meta.url);
+  const dados = JSON.parse(await readFile(arquivo));
+  try {
+    const colhido = await ler(await baixarJson(url), dados, Date.now(), baixarJson);
+    if (!colhido.eventos.length) throw new Error('a fonte veio sem eventos');
+    if (premio) await completarPremios(colhido.eventos, dados, premio);
+    const antes = JSON.stringify(dados);
+    const avisos = mesclar(dados, colhido, Date.now());
+    const mudou = JSON.stringify(dados) !== antes;
+    if (mudou) {
+      dados.atualizado = new Date().toISOString().slice(0, 10);
+      await writeFile(arquivo, JSON.stringify(dados, null, 2) + '\n');
+    }
+    console.log([`${id}: ok, ${mudou ? 'mudou' : 'nada novo'}`, ...avisos].join('\n  '));
+  } catch (erro) {
+    // O arquivo fica como estava, pra uma fonte fora do ar não apagar o que já tem.
+    console.error(`${id}: falhou, ${erro.message}`);
+    process.exitCode = 1;
+  }
+}
