@@ -1,0 +1,9 @@
+{
+  "name": "gacha-planner",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test testes/*.test.js",
+    "dados": "node scripts/atualizar.js"
+  }
+}
