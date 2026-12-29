@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { mesclar } from '../scripts/mesclar.js';
-import { zzzAnuncio } from '../scripts/fontes/hoyo.js';
+import { starRail, zzz, zzzAnuncio } from '../scripts/fontes/hoyo.js';
 import { silverPalace } from '../scripts/fontes/silver-palace.js';
 import { endfield } from '../scripts/fontes/endfield.js';
 import { wuthering } from '../scripts/fontes/wuthering.js';
@@ -191,6 +191,64 @@ test('fim de patch novo passa a valer pro patch seguinte', () => {
   const dados = { ...base(), proximos: [{ nome: '2.0' }] };
   mesclar(dados, { eventos: [], patchFim: '2027-02-18T06:00+08:00' }, Date.parse('2027-02-10T00:00Z'));
   assert.deepEqual([dados.patch, dados.proximos], [{ nome: '2.0', fim: '2027-02-18T06:00+08:00' }, []]);
+});
+
+test('banner novo entra, o conhecido só muda de data e o que acabou sai', () => {
+  const dados = {
+    ...base(),
+    banners: [
+      { nome: 'Red Rose', inicio: '2027-01-04T12:00', fim: '2027-01-25T06:00', previsto: true },
+      { id: 'Meow', nome: 'Lucielle', fim: '2027-02-01T11:59' },
+      { nome: 'Velho', fim: '2026-12-20T11:59' },
+    ],
+  };
+  const banners = [
+    { nome: 'Red Rose', fim: '2027-01-26T06:00' },
+    { nome: 'Red Rose', arma: true, fim: '2027-01-26T06:00' },
+    { id: 'Meow', fim: '2027-02-02T11:59' },
+    { id: 'Sem página', fim: '2027-02-02T11:59' },
+    { nome: 'Sem data' },
+  ];
+  assert.deepEqual(mesclar(dados, { eventos: [], banners }, AGORA), ['banner novo: Red Rose']);
+  assert.deepEqual(dados.banners, [
+    { nome: 'Red Rose', inicio: '2027-01-04T12:00', fim: '2027-01-26T06:00' },
+    { id: 'Meow', nome: 'Lucielle', fim: '2027-02-02T11:59' },
+    { nome: 'Red Rose', arma: true, fim: '2027-01-26T06:00' },
+  ]);
+});
+
+test('banner sai da fonte de cada jogo', async () => {
+  const datas = { start_time: 1798776000, end_time: 1799737199 };
+  const api = { events: [], challenges: [] };
+  const agentes = [{ name: 'Alice', rarity: 'S' }, { name: 'Piper', rarity: 'A' }];
+  assert.deepEqual(zzz.ler({ ...api, banners: [{ agents: agentes, w_engines: [], ...datas }, { agents: [], w_engines: [{ name: 'X', rarity: 'S' }], ...datas }] }, base()).banners, [
+    { nome: 'Alice', inicio: '2027-01-01T12:00', fim: '2027-01-12T14:59' },
+  ]);
+  const cones = [{ name: 'Rise and Sing', rarity: 5 }, { name: 'Concert for Two', rarity: 4 }];
+  assert.deepEqual(starRail.ler({ ...api, banners: [{ characters: [], light_cones: cones, start_time: 1797991200, end_time: 1799837940 }] }).banners, [
+    { nome: 'Rise and Sing', arma: true, inicio: '2026-12-23T02:00Z', fim: '2027-01-13T11:59' },
+  ]);
+
+  const noticeContent = 'The limited 5-star Motive "The Burning Stone Mystery" is here!\n◇ Event Duration\n◆ From server launch until 2027/01/04 11:59:59 (server time).';
+  const data = [{ contentList: [{ languageType: 'en_US', shortTitle: 'Limited-Time Monologue "Her Heart" Now Open', noticeContent }] }];
+  assert.deepEqual(silverPalace.ler({ rsp: { ret: { data } } }), { eventos: [], banners: [{ nome: 'The Burning Stone Mystery', arma: true, fim: '2027-01-04T11:59' }] });
+
+  const linhas = [
+    ...NOTAS,
+    '■ New Headhunting Events and Issues',
+    '1. [Scarlet] Chartered Headhunting',
+    '· Availability: Dec. 16, 2026 at 12:00 (server time) – Before version update and maintenance',
+    '· Details: features the Rate-UP 6★ operator [Rossi].',
+    '2. [RE-Factor] Arsenal Issue',
+    '· Availability: Dec. 16, 2026 at 12:00 (server time) – Before version update and maintenance',
+  ];
+  const { banners } = await lerEndfield([{ title: '[Shrooms] Version Update Notes', linhas }]);
+  assert.deepEqual(banners, [{ nome: 'Rossi', inicio: '2026-12-16T12:00', fim: '2027-01-07T06:00+08:00', previsto: true }]);
+
+  const evento = (nome) => ({ id: `wuwa/${nome}/2027-01-14`, game: 'wuwa', name: nome, start: '2027-01-14 10:00', startZone: null, end: '2027-02-01 11:59', endZone: null });
+  const lido = wuthering.ler({ events: [evento('Absolute Pulsation: Meow'), evento('Aubade of Sands and Tears')] });
+  assert.deepEqual([lido.eventos, lido.banners.map(({ id, nome, arma }) => [id, nome, arma])], [[], [[undefined, 'Meow', true], ['Aubade of Sands and Tears', undefined, undefined]]]);
+  assert.equal(wuthering.personagem('<b>5-star Resonator:</b> <a>Lucielle</a> <b>4-star Resonators:</b> A, B'), 'Lucielle');
 });
 
 test('dados cadastrados têm prêmio ou nulo, e o prêmio por dia fecha com o total', () => {

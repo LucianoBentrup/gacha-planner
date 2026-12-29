@@ -16,6 +16,108 @@
       "valor": 160
     }
   ],
+  "banners": [
+    {
+      "id": "Night Drowned in Crimson",
+      "nome": "Anna",
+      "inicio": "2026-12-22T10:00",
+      "fim": "2027-01-14T09:59"
+    },
+    {
+      "id": "Take Flight in Spring",
+      "nome": "Aemeath",
+      "inicio": "2026-12-22T10:00",
+      "fim": "2027-01-14T09:59"
+    },
+    {
+      "id": "Distant May the Starlights Be",
+      "nome": "Mornye",
+      "inicio": "2026-12-22T10:00",
+      "fim": "2027-01-14T09:59"
+    },
+    {
+      "nome": "Nightmare's Desire",
+      "arma": true,
+      "inicio": "2026-12-22T10:00",
+      "fim": "2027-01-14T09:59"
+    },
+    {
+      "nome": "Everbright Polestar",
+      "arma": true,
+      "inicio": "2026-12-22T10:00",
+      "fim": "2027-01-14T09:59"
+    },
+    {
+      "nome": "Starfield Calibrator",
+      "arma": true,
+      "inicio": "2026-12-22T10:00",
+      "fim": "2027-01-14T09:59"
+    },
+    {
+      "id": "Dreaming Upon the Moon",
+      "nome": "Lucy",
+      "inicio": "2026-12-22T10:00",
+      "fim": "2027-02-01T11:59",
+      "outroTiro": true
+    },
+    {
+      "id": "Rekindled Embers of Rage",
+      "nome": "Rebecca",
+      "inicio": "2026-12-22T10:00",
+      "fim": "2027-02-01T11:59",
+      "outroTiro": true
+    },
+    {
+      "nome": "Spectral Trigger",
+      "arma": true,
+      "inicio": "2026-12-22T10:00",
+      "fim": "2027-02-01T11:59",
+      "outroTiro": true
+    },
+    {
+      "nome": "Skull Thrasher",
+      "arma": true,
+      "inicio": "2026-12-22T10:00",
+      "fim": "2027-02-01T11:59",
+      "outroTiro": true
+    },
+    {
+      "id": "Aubade of Sands and Tears",
+      "nome": "Lucielle",
+      "inicio": "2027-01-14T10:00",
+      "fim": "2027-02-01T11:59"
+    },
+    {
+      "id": "Wind of Transcendence",
+      "nome": "Qingxiao",
+      "inicio": "2027-01-14T10:00",
+      "fim": "2027-02-01T11:59"
+    },
+    {
+      "id": "False Promise for Tomorrow",
+      "nome": "Denia",
+      "inicio": "2027-01-14T10:00",
+      "fim": "2027-02-01T11:59"
+    },
+    {
+      "nome": "Meow",
+      "arma": true,
+      "inicio": "2027-01-14T10:00",
+      "fim": "2027-02-01T11:59"
+    },
+    {
+      "nome": "Glint of Clouds",
+      "arma": true,
+      "inicio": "2027-01-14T10:00",
+      "fim": "2027-02-01T11:59"
+    },
+    {
+      "nome": "Forged Dwarf Star",
+      "arma": true,
+      "inicio": "2027-01-14T10:00",
+      "fim": "2027-02-01T11:59"
+    }
+  ],
   "eventos": [
     {
       "id": "tomorrow",

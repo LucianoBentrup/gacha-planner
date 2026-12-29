@@ -21,6 +21,52 @@
       "valor": 160
     }
   ],
+  "banners": [
+    {
+      "nome": "Sunbringer",
+      "inicio": "2026-12-02T01:00Z",
+      "fim": "2027-01-12T14:59"
+    },
+    {
+      "nome": "Robin",
+      "inicio": "2026-12-02T01:00Z",
+      "fim": "2027-01-12T14:59"
+    },
+    {
+      "nome": "Dragonfire Mirage",
+      "arma": true,
+      "inicio": "2026-12-02T01:00Z",
+      "fim": "2027-01-12T14:59"
+    },
+    {
+      "nome": "Iridescent Starsong",
+      "arma": true,
+      "inicio": "2026-12-02T01:00Z",
+      "fim": "2027-01-12T14:59"
+    },
+    {
+      "nome": "Alice",
+      "inicio": "2027-01-01T12:00",
+      "fim": "2027-01-12T14:59"
+    },
+    {
+      "nome": "Practiced Perfection",
+      "arma": true,
+      "inicio": "2027-01-01T12:00",
+      "fim": "2027-01-12T14:59"
+    },
+    {
+      "nome": "Kafka",
+      "inicio": "2027-01-01T12:00",
+      "fim": "2027-01-21T14:59"
+    },
+    {
+      "nome": "Requiem Araneae",
+      "arma": true,
+      "inicio": "2027-01-01T12:00",
+      "fim": "2027-01-21T14:59"
+    }
+  ],
   "eventos": [
     {
       "id": "5000175",

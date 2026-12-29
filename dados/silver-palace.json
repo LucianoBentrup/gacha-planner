@@ -23,6 +23,41 @@
       "valor": 50
     }
   ],
+  "banners": [
+    {
+      "nome": "Cinderella",
+      "fim": "2027-01-04T11:59"
+    },
+    {
+      "nome": "The Burning Stone Mystery",
+      "arma": true,
+      "fim": "2027-01-04T11:59"
+    },
+    {
+      "nome": "Red Rose",
+      "inicio": "2027-01-04T12:00",
+      "fim": "2027-01-25T06:00+08:00"
+    },
+    {
+      "nome": "The Bloodbath Mystery",
+      "arma": true,
+      "inicio": "2027-01-04T12:00",
+      "fim": "2027-01-25T06:00+08:00"
+    },
+    {
+      "nome": "Bunsen",
+      "inicio": "2027-01-25T06:00+08:00",
+      "fim": "2027-02-18T06:00+08:00",
+      "previsto": true
+    },
+    {
+      "nome": "The Final Journey Mystery",
+      "arma": true,
+      "inicio": "2027-01-25T06:00+08:00",
+      "fim": "2027-02-18T06:00+08:00",
+      "previsto": true
+    }
+  ],
   "eventos": [
     {
       "id": "partner-debut",

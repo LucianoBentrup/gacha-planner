@@ -16,6 +16,52 @@
       "valor": 225
     }
   ],
+  "banners": [
+    {
+      "nome": "Robin • Summeretto",
+      "inicio": "2026-12-23T02:00Z",
+      "fim": "2027-01-13T11:59"
+    },
+    {
+      "nome": "Rise and Sing",
+      "arma": true,
+      "inicio": "2026-12-23T02:00Z",
+      "fim": "2027-01-13T11:59"
+    },
+    {
+      "nome": "Ellen",
+      "inicio": "2026-12-23T02:00Z",
+      "fim": "2027-01-31T19:59Z"
+    },
+    {
+      "nome": "Astra Yao",
+      "inicio": "2026-12-23T02:00Z",
+      "fim": "2027-01-31T19:59Z"
+    },
+    {
+      "nome": "No Shifts on Rainy Days",
+      "arma": true,
+      "inicio": "2026-12-23T02:00Z",
+      "fim": "2027-01-31T19:59Z"
+    },
+    {
+      "nome": "Shine Bright Like Her",
+      "arma": true,
+      "inicio": "2026-12-23T02:00Z",
+      "fim": "2027-01-31T19:59Z"
+    },
+    {
+      "nome": "Aventurine • Waveflair",
+      "inicio": "2027-01-13T12:00",
+      "fim": "2027-01-31T19:59Z"
+    },
+    {
+      "nome": "Summer Rides the Surf",
+      "arma": true,
+      "inicio": "2027-01-13T12:00",
+      "fim": "2027-01-31T19:59Z"
+    }
+  ],
   "eventos": [
     {
       "id": "305",

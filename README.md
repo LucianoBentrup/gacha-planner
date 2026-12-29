@@ -2,7 +2,7 @@
 
 por Fairexd Labs
 
-Administra vários gachas num lugar só: o que fecha primeiro, o que já fiz e quantos pulls vou ter no fim do patch. Não é calculadora de conta nem de build.
+Administra vários gachas num lugar só: o que fecha primeiro, o que já fiz, quantos pulls vou ter no fim do patch e que banner vem pela frente. Não é calculadora de conta nem de build.
 
 Jogos: Zenless Zone Zero, Honkai: Star Rail, Silver Palace, Arknights: Endfield e Wuthering Waves. Em português e inglês. Sem login: o que você marca fica só no seu navegador, e dá pra exportar.
 
@@ -22,6 +22,7 @@ Cada jogo tem um arquivo em `dados/`. O workflow `dados` roda `npm run dados` a 
 - `valor` nulo é prêmio que ainda não consegui confirmar, e fica fora da conta. Prêmio já preenchido não é trocado: se a fonte discordar, o log avisa.
 - `proximos`: próximos patches já conhecidos. Sem data de fim, o site estima 42 dias.
 - `ignorar`: nomes que a fonte traz e não interessam, tipo evento de drop em dobro.
+- `banners`: `arma` separa a arma do personagem. No ZZZ a arma entra à mão, porque a API usa outro nome. `outroTiro` é o banner que não aceita o tiro normal do jogo.
 - `ciclo`: endgame que repete a cada tantos dias.
 - `login`: quantos dias de login o evento pede. `porDia` é o prêmio de cada dia; sem ele, o total é dividido por igual.
 

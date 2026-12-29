@@ -4,7 +4,7 @@ export function secao(html, titulo) {
   return parte ? limpar(parte) : '';
 }
 
-const limpar = (html) =>
+export const limpar = (html) =>
   html
     .replace(/<(script|style)\b.*?<\/\1>/gs, ' ')
     .replace(/<[^>]*>/g, ' ')

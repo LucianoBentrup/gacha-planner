@@ -1,4 +1,4 @@
-import { quantidade, secao } from '../premios.js';
+import { limpar, quantidade, secao } from '../premios.js';
 
 // Datas da wiki (CC BY-SA), reunidas pelo gacha-events. O prêmio está na página de cada evento.
 const pagina = (nome) => `https://wutheringwaves.wiki.gg/wiki/${encodeURI(nome.replaceAll(' ', '_')).replace(/[?#]/g, encodeURIComponent)}`;
@@ -22,11 +22,22 @@ const ehDestaEdicao = (html, { inicio, fim }) =>
 
 export const wuthering = {
   url: 'https://raw.githubusercontent.com/AureusX-io/gacha-events/HEAD/events.json',
-  ler: ({ events }) => ({
-    eventos: events
-      .filter((e) => e.game === 'wuwa' && e.place !== 'irl' && !ehBanner(e.id))
-      .map((e) => ({ nome: e.name, inicio: data(e.start, e.startZone), fim: data(e.end, e.endZone), pagina: pagina(e.name) })),
-  }),
+  ler({ events }) {
+    const daqui = events
+      .filter((e) => e.game === 'wuwa' && e.place !== 'irl')
+      .map((e) => ({ id: e.id, nome: e.name, inicio: data(e.start, e.startZone), fim: data(e.end, e.endZone) }));
+    return {
+      eventos: daqui.filter((e) => !ehBanner(e.id)).map(({ id, ...e }) => ({ ...e, pagina: pagina(e.nome) })),
+      banners: daqui
+        .filter((e) => ehBanner(e.id))
+        .map(({ id, nome, inicio, fim }) => {
+          const arma = nome.match(/^Absolute Pulsation: (.+)/)?.[1];
+          return arma ? { nome: arma, arma: true, inicio, fim } : { id: nome, inicio, fim, pagina: pagina(id.slice('wuwa/'.length)) };
+        }),
+    };
+  },
+  // O banner tem título próprio, e quem está nele só aparece na página.
+  personagem: (html) => limpar(html).match(/5-star Resonators?: (.+?) 4-star/)?.[1],
   premio(html, evento) {
     if (!ehDestaEdicao(html, evento)) return {};
     const texto = secao(html, 'Total Rewards');

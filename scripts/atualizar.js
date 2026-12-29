@@ -1,6 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { setTimeout as esperar } from 'node:timers/promises';
-import { achar, ignorado, mesclar } from './mesclar.js';
+import { achar, acharBanner, ignorado, mesclar } from './mesclar.js';
 import { zzz, zzzAnuncio, starRail } from './fontes/hoyo.js';
 import { silverPalace } from './fontes/silver-palace.js';
 import { endfield } from './fontes/endfield.js';
@@ -40,7 +40,22 @@ async function completarPremios(eventos, dados, premio) {
   }
 }
 
-for (const [id, { url, ler, premio }, detalhe] of FONTES) {
+async function nomearBanners(banners, dados, personagem) {
+  for (const banner of banners) {
+    const { pagina } = banner;
+    delete banner.pagina;
+    if (!pagina || acharBanner(dados, banner, Date.now())) continue;
+    await esperar(1000);
+    try {
+      banner.nome = personagem(await (await baixar(pagina)).text());
+      if (!banner.nome) console.log(`  sem personagem pro banner ${banner.id}: a página não diz`);
+    } catch (erro) {
+      console.log(`  sem personagem pro banner ${banner.id}: ${erro.message}`);
+    }
+  }
+}
+
+for (const [id, { url, ler, premio, personagem }, detalhe] of FONTES) {
   const nome = detalhe ? `${id} (${detalhe})` : id;
   const arquivo = new URL(`../dados/${id}.json`, import.meta.url);
   const dados = JSON.parse(await readFile(arquivo));
@@ -48,6 +63,7 @@ for (const [id, { url, ler, premio }, detalhe] of FONTES) {
     const colhido = await ler(await baixarJson(url), dados, Date.now(), baixarJson);
     if (!colhido.eventos.length) throw new Error('a fonte veio sem eventos');
     if (premio) await completarPremios(colhido.eventos, dados, premio);
+    if (personagem) await nomearBanners(colhido.banners, dados, personagem);
     const antes = JSON.stringify(dados);
     const avisos = mesclar(dados, colhido, Date.now());
     const mudou = JSON.stringify(dados) !== antes;

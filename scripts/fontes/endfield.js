@@ -59,6 +59,22 @@ function lerNotas(linhas, abre) {
   return eventos;
 }
 
+// Os "Issue" dessa mesma seção são de arma e não gastam pull.
+function lerBanners(linhas, abre) {
+  const banners = [];
+  let dentro;
+  for (const linha of linhas) {
+    if (linha.startsWith('■')) dentro = /^■ ?New Headhunting/.test(linha);
+    if (!dentro) continue;
+    if (/^\d+\. ?\[/.test(linha)) banners.push({});
+    const banner = banners.at(-1);
+    if (!banner) continue;
+    banner.nome ??= linha.match(/Rate-UP 6★ operator \[([^\]]+)\]/i)?.[1];
+    if (/^· ?Availability:/.test(linha)) banner.prazo = prazo(linha, abre);
+  }
+  return banners.filter((b) => b.nome && b.prazo);
+}
+
 const pagina = (nome) => {
   const slug = nome.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   return `https://endsync.vercel.app/events/${slug}/`;
@@ -101,7 +117,16 @@ export const endfield = {
         };
       });
     });
-    return { eventos, patchFim };
+    const banners = versoes.flatMap(({ inicio, abre, linhas }) => {
+      const futura = Date.parse(inicio) > agora;
+      return lerBanners(linhas, abre).map((b) => ({
+        nome: b.nome,
+        inicio: b.prazo.inicio,
+        fim: b.prazo.ateOFim && !futura ? fimDaVersao : b.prazo.fim,
+        previsto: (b.prazo.ateOFim && !patchFim) || undefined,
+      }));
+    });
+    return { eventos, banners, patchFim };
   },
   premio: (html) => ({ valor: quantidade(secao(html, 'Rewards').match(/Oroberyl × ?([\d,]+)/)) }),
 };

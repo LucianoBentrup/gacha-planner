@@ -87,6 +87,21 @@ export function eventosDoJogo(jogo, dados, servidor, marcas, agora) {
     .sort((a, b) => (a.fim ?? Infinity) - (b.fim ?? Infinity));
 }
 
+// Banner com as mesmas datas vira uma linha só, com os personagens juntos.
+export function bannersDoJogo(jogo, { banners = [] }, servidor, agora) {
+  const fuso = jogo.servidores[servidor];
+  const janelas = new Map();
+  for (const { nome, arma, inicio, fim, previsto, semData, outroTiro } of banners) {
+    const janela = { inicio: instante(inicio, fuso), fim: instante(fim, fuso), previsto, semData, outroTiro, nomes: [], armas: [] };
+    if (janela.fim === null ? janela.inicio <= agora : janela.fim <= agora) continue;
+    const chave = `${janela.inicio}/${janela.fim}/${outroTiro}`;
+    if (!janelas.has(chave)) janelas.set(chave, janela);
+    janelas.get(chave)[arma ? 'armas' : 'nomes'].push(nome);
+  }
+  const futuro = (janela) => janela.inicio > agora;
+  return [...janelas.values()].sort((a, b) => futuro(a) - futuro(b) || (futuro(a) ? a.inicio - b.inicio : a.fim - b.fim));
+}
+
 export function preverPulls(jogo, dados, conta, eventos, agora) {
   const fuso = jogo.servidores[conta.servidor];
   const patch = patchAtual(dados, fuso, agora);

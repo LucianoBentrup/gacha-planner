@@ -185,6 +185,9 @@ article.feito .arte, article.pulado .arte { opacity: 0.35; }
 .total { font-weight: 500; }
 .total strong { margin-right: 4px; font-size: 48px; line-height: 1; }
 .sub { color: var(--fraco); }
+.banners h3 { padding-bottom: 6px; font-size: 15px; font-weight: 500; }
+.banners li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 12px; padding-block: 6px; border-top: 1px solid var(--linha); color: var(--fraco); }
+.banners .aberto { color: var(--texto); }
 .previsao summary { display: flex; align-items: center; min-height: 40px; border-top: 1px solid var(--linha); }
 table { width: 100%; border-collapse: collapse; }
 th { font-weight: 400; text-align: left; }

@@ -1,6 +1,6 @@
 import { JOGOS } from './jogos.js';
 import { DIA, diaDoJogo } from './tempo.js';
-import { diasMarcados, diasPossiveis, eventosDoJogo, patchAtual, preverPulls } from './conta.js';
+import { bannersDoJogo, diasMarcados, diasPossiveis, eventosDoJogo, patchAtual, preverPulls } from './conta.js';
 import { linkAgenda } from './agenda.js';
 import { textos, numero, dataCurta, duracao } from './textos.js';
 
@@ -245,6 +245,16 @@ export function telaPulls(ctx) {
       const info = dados[jogo.id];
       const p = previsaoDe(jogo, ctx);
       const hoje = diaDoJogo(agora, jogo.servidores[conta.servidor]);
+      const banner = ({ inicio, fim, previsto, semData, outroTiro, nomes, armas }) => {
+        const cerca = previsto ? '≈ ' : '';
+        const quando = inicio > agora ? t.comecaEm(cerca + duracao(inicio - agora)) : semData ? t.semData : t.acabaEm(cerca + duracao(fim - agora));
+        return `
+          <li class="${inicio > agora ? '' : 'aberto'}">
+            <span class="oque"><strong>${esc((nomes.length ? nomes : armas).join(', '))}</strong>${nomes.length && armas.length ? `<small>${esc(armas.join(', '))}</small>` : ''}${outroTiro ? `<small>${t.outroTiro(jogo.moeda, jogo.tiro)}</small>` : ''}</span>
+            <small class="quando">${quando}</small>
+          </li>`;
+      };
+      const banners = bannersDoJogo(jogo, info, conta.servidor, agora);
       const linha = (nome, detalhe, valor) => `<tr><th>${nome}</th><td>${detalhe}</td><td>${valor}</td></tr>`;
 
       return `
@@ -252,6 +262,8 @@ export function telaPulls(ctx) {
         <header>${etiqueta(jogo)}<h2>${jogo.nome}</h2></header>
         <p class="total"><strong>${p.noFim}</strong> ${t.noFim}</p>
         <p class="sub">${t.hoje(emPulls(p.hoje, estado.idioma))}. ${t.patchAcaba(p.patch.nome, duracao(p.patch.fim - agora))}${p.patch.previsto ? ` (${t.dataPrevista})` : ''}</p>
+
+        ${banners.length ? `<div class="banners"><h3>Banners</h3><ul>${banners.map(banner).join('')}</ul></div>` : ''}
 
         <table>
           ${linha(t.jaTem, '', n(p.tem.moeda))}

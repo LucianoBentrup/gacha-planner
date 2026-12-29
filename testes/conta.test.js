@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { jogoPorId } from '../js/jogos.js';
 import { instante, semanaDoJogo } from '../js/tempo.js';
-import { diasPossiveis, eventosDoJogo, premioPorDia, preverPulls, trocarMarca } from '../js/conta.js';
+import { bannersDoJogo, diasPossiveis, eventosDoJogo, premioPorDia, preverPulls, trocarMarca } from '../js/conta.js';
 
 const dados = JSON.parse(readFileSync(new URL('./zzz-exemplo.json', import.meta.url)));
 const zzz = jogoPorId('zzz');
@@ -127,4 +127,17 @@ test('sem prêmio por dia na fonte, divide o total por igual', () => {
   const dias = premioPorDia({ login: 7, valor: 1600 }).map((dia) => dia.valor);
   assert.equal(dias.reduce((soma, n) => soma + n), 1600);
   assert.ok(Math.max(...dias) - Math.min(...dias) <= 1);
+});
+
+test('banners com a mesma data ficam juntos, sem os que acabaram, e os abertos vêm antes', () => {
+  const banners = [
+    { nome: 'Depois', inicio: '2027-01-14T10:00', fim: '2027-02-01T11:59' },
+    { nome: 'Um', fim: '2027-01-14T09:59' },
+    { nome: 'Dois', fim: '2027-01-14T09:59' },
+    { nome: 'Arma', arma: true, fim: '2027-01-14T09:59' },
+    { nome: 'Collab', fim: '2027-01-14T09:59', outroTiro: true },
+    { nome: 'Acabou', fim: '2026-12-20T09:59' },
+  ];
+  const lidos = bannersDoJogo({ servidores: { asia: 8 } }, { banners }, 'asia', Date.parse('2026-12-29T12:00Z'));
+  assert.deepEqual(lidos.map(({ nomes, armas }) => [nomes, armas]), [[['Um', 'Dois'], ['Arma']], [['Collab'], []], [['Depois'], []]]);
 });

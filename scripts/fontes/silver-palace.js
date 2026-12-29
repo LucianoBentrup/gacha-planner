@@ -6,8 +6,20 @@ const URL_AVISOS =
 
 const PRAZO = /(?:until|before) (\d{4})\/(\d\d)\/(\d\d),? (\d\d:\d\d)(?::\d\d)? \((server time|UTC\+8)\)/i;
 
+function lerPrazo(texto) {
+  const [, ano, mes, dia, hora, fuso] = texto.match(PRAZO) ?? [];
+  return ano && `${ano}-${mes}-${dia}T${hora}${fuso === 'UTC+8' ? '+08:00' : ''}`;
+}
+
+function banner(texto, titulo) {
+  if (!/^Limited-Time (Repertoire|Monologue)/.test(titulo)) return null;
+  const [, tipo, nome] = texto.match(/limited 5-star (character|Motive) "([^"]+)"/i) ?? [];
+  const fim = lerPrazo(texto);
+  return nome && fim ? { nome, ...(tipo === 'Motive' && { arma: true }), fim } : null;
+}
+
 function evento(texto, titulo) {
-  const prazo = texto.match(PRAZO);
+  const fim = lerPrazo(texto);
   // Passe e pacote pago usam outros títulos de seção, então ficam de fora.
   const premios = texto.split('◇').find((parte) => /^\s*(Event Rewards|Issued Items)/.test(parte)) ?? '';
   const quantos = (item) => quantidade(premios.match(new RegExp(`${item} ×([\\d,]+)`)));
@@ -15,12 +27,11 @@ function evento(texto, titulo) {
   const tiros = quantos('Judgement Shot');
 
   const nome = titulo.match(/^"(.+)" Event Details$/)?.[1] ?? ((valor || tiros) && titulo);
-  if (!nome || !prazo) return null;
+  if (!nome || !fim) return null;
 
-  const [, ano, mes, dia, hora, fuso] = prazo;
   return {
     nome,
-    fim: `${ano}-${mes}-${dia}T${hora}${fuso === 'UTC+8' ? '+08:00' : ''}`,
+    fim,
     valor: valor ?? (tiros && 0),
     tiros,
     login: Number(texto.match(/(\d+) cumulative days of logins/)?.[1]) || undefined,
@@ -29,10 +40,14 @@ function evento(texto, titulo) {
 
 export const silverPalace = {
   url: URL_AVISOS,
-  ler: ({ rsp }) => ({
-    eventos: rsp.ret.data
+  ler({ rsp }) {
+    const avisos = rsp.ret.data
       .map((aviso) => aviso.contentList.find((c) => c.languageType === 'en_US'))
-      .map((aviso) => aviso && evento(aviso.noticeContent.replace(/<[^>]*>/g, ''), aviso.shortTitle))
-      .filter(Boolean),
-  }),
+      .filter(Boolean)
+      .map(({ noticeContent, shortTitle }) => [noticeContent.replace(/<[^>]*>/g, ''), shortTitle]);
+    return {
+      eventos: avisos.map((aviso) => evento(...aviso)).filter(Boolean),
+      banners: avisos.map((aviso) => banner(...aviso)).filter(Boolean),
+    };
+  },
 };

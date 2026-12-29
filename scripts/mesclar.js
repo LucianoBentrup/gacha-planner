@@ -16,9 +16,36 @@ export const achar = (dados, lido, agora) =>
     (e) => e.id === lido.id || (igual(e.nome) === igual(lido.nome) && !outraEdicao(e, lido, agora)),
   );
 
-// A data vem da fonte. O prêmio só preenche o que está vazio: se discordar do que já tem, avisa em vez de trocar.
-export function mesclar(dados, { eventos, patch, patchFim }, agora) {
+export const acharBanner = ({ banners = [] }, lido, agora) =>
+  banners.find(
+    (b) =>
+      Boolean(b.arma) === Boolean(lido.arma) &&
+      ((b.id && b.id === lido.id) || igual(b.nome) === igual(lido.nome ?? '')) &&
+      !(b.fim && emMs(b.fim) <= agora),
+  );
+
+function mesclarBanners(dados, lidos, agora) {
   const avisos = [];
+  dados.banners = (dados.banners ?? []).filter((b) => !b.fim || emMs(b.fim) > agora - DIA);
+  for (const lido of lidos) {
+    if (!DATA.test(lido.fim ?? '') || emMs(lido.fim) <= agora) continue;
+    const atual = acharBanner(dados, lido, agora);
+    if (atual) {
+      if (lido.inicio) atual.inicio = lido.inicio;
+      atual.fim = lido.fim;
+      if (lido.previsto) atual.previsto = true;
+      else delete atual.previsto;
+    } else if (lido.nome) {
+      dados.banners.push(lido);
+      avisos.push(`banner novo: ${lido.nome}`);
+    }
+  }
+  return avisos;
+}
+
+// A data vem da fonte. O prêmio só preenche o que está vazio: se discordar do que já tem, avisa em vez de trocar.
+export function mesclar(dados, { eventos, banners = [], patch, patchFim }, agora) {
+  const avisos = mesclarBanners(dados, banners, agora);
 
   for (const { endgame, pagina, ...lido } of eventos) {
     if (ignorado(dados, lido) || (lido.fim && !DATA.test(lido.fim))) continue;

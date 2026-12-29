@@ -5,7 +5,7 @@ const MODOS = { ChallengeTypeStory: 'Pure Fiction', ChallengeTypeChasm: 'Memory 
 
 // A API responde ZZZ no horário do servidor da Ásia e Star Rail no da Europa.
 const FUSO = { zzz: 8, hsr: 1 };
-const HORAS_DE_SERVIDOR = ['03:59', '04:00', '10:00', '12:00'];
+const HORAS_DE_SERVIDOR = ['03:59', '04:00', '10:00', '11:59', '12:00', '14:59'];
 
 function relogio(segundos, fuso) {
   const local = new Date((segundos + fuso * 3600) * 1000).toISOString().slice(0, 16);
@@ -23,9 +23,20 @@ const evento = (e, fuso) => ({
   imagem: e.image_url ?? undefined,
 });
 
+const banners = (lista, fuso, campos, raridade) =>
+  lista.flatMap((banner) =>
+    Object.entries(campos).flatMap(([campo, arma]) =>
+      (banner[campo] ?? [])
+        .filter((item) => item.rarity === raridade)
+        .map(({ name }) => ({ nome: name, ...(arma && { arma }), inicio: relogio(banner.start_time, fuso), fim: relogio(banner.end_time, fuso) })),
+    ),
+  );
+
 export const zzz = {
   url: `${API}/zenless/calendar`,
-  ler: ({ events, challenges }, dados) => ({
+  ler: ({ events, challenges, banners: lista = [] }, dados) => ({
+    // O nome dos W-Engines na API não é o do jogo, então eles entram à mão.
+    banners: banners(lista, FUSO.zzz, { agents: false }, 'S'),
     eventos: [
       ...events.map((e) => ({ ...evento(e, FUSO.zzz), valor: e.polychrome || undefined })),
       ...challenges
@@ -82,7 +93,8 @@ export const zzzAnuncio = {
 
 export const starRail = {
   url: `${API}/starrail/calendar`,
-  ler: ({ events, challenges }) => ({
+  ler: ({ events, challenges, banners: lista = [] }) => ({
+    banners: banners(lista, FUSO.hsr, { characters: false, light_cones: true }, 5),
     eventos: [
       ...events
         .filter((e) => e.type_name !== 'ActivityTypeDouble')
