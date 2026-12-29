@@ -11,9 +11,15 @@ export const ignorado = (dados, { nome }) => (dados.ignorar ?? []).some((outro) 
 const outraEdicao = (atual, lido, agora) =>
   !atual.ciclo && atual.fim && lido.fim && emMs(atual.fim) <= agora && emMs(lido.fim) > agora;
 
+// O nome cadastrado antes do evento abrir às vezes é só o começo do que a fonte usa depois.
+const mesmoEvento = (atual, lido) => {
+  const [a, b] = [igual(atual.nome), igual(lido.nome)];
+  return a === b || ((a.startsWith(b) || b.startsWith(a)) && atual.inicio && atual.inicio.slice(0, 10) === lido.inicio?.slice(0, 10));
+};
+
 export const achar = (dados, lido, agora) =>
   [...dados.eventos, ...dados.endgame].find(
-    (e) => e.id === lido.id || (igual(e.nome) === igual(lido.nome) && !outraEdicao(e, lido, agora)),
+    (e) => e.id === lido.id || (mesmoEvento(e, lido) && !outraEdicao(e, lido, agora)),
   );
 
 export const acharBanner = ({ banners = [] }, lido, agora) =>

@@ -185,6 +185,14 @@ test('anúncio da versão do ZZZ traz os logins com prêmio e prazo', () => {
   ]);
 });
 
+test('evento que a fonte passa a chamar por um nome maior não entra de novo', () => {
+  const dados = { ...base(), eventos: [{ id: 'sync', nome: 'Sync Simulation', inicio: '2027-01-14T10:00', fim: '2027-02-01T03:59', valor: 500 }] };
+  const lido = { nome: 'Sync Simulation Combat Event', inicio: '2027-01-14T10:00+08:00', fim: '2027-02-01T03:59+08:00' };
+  assert.deepEqual(mesclar(dados, { eventos: [lido] }, AGORA), []);
+  assert.deepEqual(dados.eventos.map((e) => [e.id, e.valor]), [['sync', 500]]);
+  assert.deepEqual(mesclar(dados, { eventos: [{ ...lido, inicio: '2027-02-10T10:00', fim: '2027-02-20T10:00' }] }, AGORA), ['novo: Sync Simulation Combat Event']);
+});
+
 test('login que volta no patch seguinte entra como outro evento', () => {
   const dados = base();
   dados.eventos = [{ id: 'all-new-program', nome: 'All-New Program', fim: '2027-01-12T03:59', valor: 0, tiros: 10, login: 7, porDia: [1, 1, 2, 1, 1, 1, 3] }];
