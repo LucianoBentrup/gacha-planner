@@ -14,6 +14,10 @@ Não tem build nem dependência. Qualquer servidor de arquivos serve:
 
 `npm test` confere a conta dos pulls e a leitura das fontes (Node 22).
 
+## Publicar
+
+Feito pro Cloudflare Pages: `npm run montar` como comando de build e `dist` como pasta de saída. O site abre em `/gachaplanner`.
+
 ## Dados
 
 Cada jogo tem um arquivo em `dados/`. O workflow `dados` roda `npm run dados` a cada 6 horas e só faz commit quando algum evento mudou. Se uma fonte falhar, o arquivo daquele jogo fica como estava.

@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test testes/*.test.js",
-    "dados": "node scripts/atualizar.js"
+    "dados": "node scripts/atualizar.js",
+    "montar": "mkdir -p dist/gachaplanner && cp _redirects dist && cp -r index.html css js dados dist/gachaplanner"
   }
 }
