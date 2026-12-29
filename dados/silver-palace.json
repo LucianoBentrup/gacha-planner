@@ -110,10 +110,30 @@
       "valor": 100
     },
     {
-      "id": "kaboom",
-      "nome": "Private Requests: Where's Kaboom? and A Terrible Role Model",
+      "id": "new-moon",
+      "nome": "Private Requests: The New Moon's Secret Friends",
       "fim": "2027-01-25T05:59+08:00",
       "valor": 100
+    },
+    {
+      "id": "kaboom",
+      "nome": "Private Requests: Where's Kaboom?",
+      "fim": "2027-01-25T05:59+08:00",
+      "valor": 100
+    },
+    {
+      "id": "role-model",
+      "nome": "Private Requests: A Terrible Role Model",
+      "fim": "2027-01-25T05:59+08:00",
+      "valor": 100
+    },
+    {
+      "id": "where-love-withers",
+      "nome": "Private Requests: Where Love Withers",
+      "inicio": "2027-01-04T12:00",
+      "semData": true,
+      "valor": 150,
+      "previsto": true
     },
     {
       "id": "fortnight",
@@ -225,6 +245,9 @@
     "https://www.icy-veins.com/silver-palace/banners",
     "https://github.com/daydreamer-json/silver-palace-api-archive",
     "https://silverpalacelab.com/events/",
-    "https://allthings.how/silver-palace-free-pulls-where-to-get-all-137-free-shots/"
+    "https://allthings.how/silver-palace-free-pulls-where-to-get-all-137-free-shots/",
+    "https://allthings.how/silver-palace-private-requests-walkthrough-and-rewards/",
+    "https://roonby.com/2026/12/17/silver-palace-private-requests-guide-how-to-unlock-and-complete-all-4-quests/",
+    "https://www.silverpalacemeta.com/side-quests/where-love-withers"
   ]
 }
