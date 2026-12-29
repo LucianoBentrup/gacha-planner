@@ -1,0 +1,165 @@
+{
+  "patch": {
+    "nome": "1.0",
+    "fim": "2027-01-25T06:00+08:00"
+  },
+  "proximos": [
+    {
+      "nome": "1.1",
+      "fim": "2027-02-18T06:00+08:00",
+      "previsto": true
+    }
+  ],
+  "diaria": 50,
+  "semanais": [
+    {
+      "id": "guide",
+      "nome": "Easy Travel Guide",
+      "valor": 120
+    },
+    {
+      "id": "hilbert",
+      "nome": "Hilbert's Hotel",
+      "valor": 50
+    }
+  ],
+  "eventos": [
+    {
+      "id": "partner-debut",
+      "nome": "Partner Debut: Cinderella",
+      "fim": "2027-01-04T11:59",
+      "valor": 20
+    },
+    {
+      "id": "partner-debut-red-rose",
+      "nome": "Partner Debut: Red Rose",
+      "inicio": "2027-01-04T12:00",
+      "fim": "2027-01-25T06:00+08:00",
+      "valor": 20
+    },
+    {
+      "id": "short-jaunts",
+      "nome": "Handbook to Short Jaunts",
+      "inicio": "2026-12-31T04:00",
+      "fim": "2027-01-17T03:59",
+      "valor": null,
+      "previsto": true
+    },
+    {
+      "id": "opening-sign-in",
+      "nome": "Opening Sign In",
+      "fim": "2027-01-24T03:59",
+      "valor": 0,
+      "tiros": 10
+    },
+    {
+      "id": "burned-to-cinders",
+      "nome": "Major Cases: Burned to Cinders",
+      "fim": "2027-01-25T05:59+08:00",
+      "valor": 900
+    },
+    {
+      "id": "bunny-horse",
+      "nome": "Private Requests: Bewildered Bunny and Mr Horse",
+      "fim": "2027-01-25T05:59+08:00",
+      "valor": 100
+    },
+    {
+      "id": "kaboom",
+      "nome": "Private Requests: Where's Kaboom? and A Terrible Role Model",
+      "fim": "2027-01-25T05:59+08:00",
+      "valor": 100
+    },
+    {
+      "id": "fortnight",
+      "nome": "Fortnight of Deduction",
+      "valor": 0,
+      "tiros": 10
+    },
+    {
+      "id": "tale-of-growth",
+      "nome": "A Tale of Growth",
+      "valor": 1200
+    },
+    {
+      "id": "city-wanderer",
+      "nome": "City Wanderer's Guide",
+      "valor": 290
+    },
+    {
+      "id": "daily-procurement",
+      "nome": "Daily Procurement",
+      "inicio": "2027-01-17T04:00",
+      "fim": "2027-01-25T05:59+08:00",
+      "valor": null,
+      "previsto": true
+    },
+    {
+      "id": "night-in-full-bloom",
+      "nome": "A Night in Full Bloom",
+      "inicio": "2027-01-25T12:00+08:00",
+      "semData": true,
+      "valor": null,
+      "previsto": true
+    },
+    {
+      "id": "anipop",
+      "nome": "Anipop's Adventures Between the Pages",
+      "inicio": "2027-01-30T04:00",
+      "semData": true,
+      "valor": null,
+      "previsto": true
+    },
+    {
+      "id": "starlight-gleaning",
+      "nome": "Starlight Gleaning",
+      "fim": "2027-01-25T05:59+08:00"
+    }
+  ],
+  "endgame": [
+    {
+      "id": "brainstorm-1",
+      "nome": "Thought Experiment: Brainstorm, Phase 1",
+      "inicio": "2026-12-14T04:00",
+      "fim": "2027-01-11T03:59",
+      "valor": 700
+    },
+    {
+      "id": "brainstorm-2",
+      "nome": "Thought Experiment: Brainstorm, Phase 2",
+      "inicio": "2027-01-11T04:00",
+      "fim": "2027-01-25T06:00+08:00",
+      "valor": 700
+    },
+    {
+      "id": "ongoing-project",
+      "nome": "Thought Experiment: Ongoing Project",
+      "valor": 1600
+    },
+    {
+      "id": "brainstorm-3",
+      "nome": "Thought Experiment: Brainstorm, Cognitive Cleansing",
+      "inicio": "2027-01-25T12:00+08:00",
+      "fim": "2027-02-08T03:59",
+      "valor": null,
+      "previsto": true
+    },
+    {
+      "id": "brainstorm-4",
+      "nome": "Thought Experiment: Brainstorm, Tidal Effect",
+      "inicio": "2027-02-08T04:00",
+      "semData": true,
+      "valor": null,
+      "previsto": true
+    }
+  ],
+  "atualizado": "2026-12-29",
+  "fontes": [
+    "https://allthings.how/silver-palace-events-list-end-dates-and-rewards/",
+    "https://www.kaiden.gg/silver-palace/guides/version-1-0-free-pulls-guide/",
+    "https://gakuzengacha.com/silver/events",
+    "https://www.icy-veins.com/silver-palace/banners",
+    "https://github.com/daydreamer-json/silver-palace-api-archive",
+    "https://silverpalacelab.com/events/"
+  ]
+}

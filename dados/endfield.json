@@ -1,0 +1,142 @@
+{
+  "patch": {
+    "nome": "1.7",
+    "fim": "2027-01-07T06:00+08:00",
+    "previsto": true
+  },
+  "proximos": [
+    {
+      "nome": "2.0"
+    }
+  ],
+  "diaria": 220,
+  "semanais": [
+    {
+      "id": "rotina",
+      "nome": "Weekly Routine",
+      "valor": 500
+    }
+  ],
+  "eventos": [
+    {
+      "id": "mend-the-old-gash",
+      "nome": "Array Building: Mend the Old Gash",
+      "fim": "2027-01-07T06:00+08:00",
+      "valor": 1000,
+      "previsto": true,
+      "inicio": "2026-11-25T12:00+08:00"
+    },
+    {
+      "id": "lucky-carrot",
+      "nome": "Lucky Carrot's Games of Wonder",
+      "inicio": "2026-12-16T12:00",
+      "fim": "2027-01-07T06:00+08:00",
+      "valor": 1000,
+      "previsto": true
+    },
+    {
+      "id": "mega-arena",
+      "nome": "RISE! MEGA ARENA!",
+      "inicio": "2026-12-16T12:00",
+      "fim": "2027-01-07T06:00+08:00",
+      "valor": 1200,
+      "previsto": true
+    },
+    {
+      "id": "prezzies",
+      "nome": "Endmin! Let's Sort the Prezzies!",
+      "inicio": "2026-12-23T12:00",
+      "fim": "2027-01-07T06:00+08:00",
+      "valor": 300,
+      "previsto": true
+    },
+    {
+      "id": "honey-waffles",
+      "nome": "I Dream of Honey Waffles",
+      "fim": "2027-01-07T06:00+08:00",
+      "valor": 600,
+      "previsto": true,
+      "inicio": "2026-11-25T12:00+08:00"
+    },
+    {
+      "id": "delver",
+      "nome": "Delver of the Cryptic: Esoteric Mycology",
+      "inicio": "2026-12-27T12:00",
+      "fim": "2027-01-07T06:00+08:00",
+      "valor": 600,
+      "previsto": true
+    },
+    {
+      "id": "appreciation",
+      "nome": "A Gift of Appreciation for Endministrators",
+      "inicio": "2026-12-12T04:00",
+      "fim": "2027-01-07T06:00+08:00",
+      "valor": 3000,
+      "previsto": true
+    },
+    {
+      "id": "pre-2-0",
+      "nome": "2.0 Pre-registration and Version Guide",
+      "fim": "2027-01-06T20:00Z",
+      "valor": 2000
+    },
+    {
+      "id": "login-2-0",
+      "nome": "2.0 Login Gift",
+      "inicio": "2027-01-07T12:00+08:00",
+      "semData": true,
+      "valor": 2000,
+      "previsto": true
+    },
+    {
+      "id": "anniversary-gifts",
+      "nome": "Anniversary Gifts Sign-In",
+      "inicio": "2027-01-07T12:00+08:00",
+      "semData": true,
+      "valor": 3000,
+      "previsto": true
+    },
+    {
+      "id": "fortune",
+      "nome": "Fortune Connect-and-Win",
+      "inicio": "2027-01-07T12:00+08:00",
+      "semData": true,
+      "valor": null,
+      "previsto": true
+    },
+    {
+      "id": "roll-call",
+      "nome": "Workers' Guards: Roll Call",
+      "inicio": "2026-12-16T12:00",
+      "fim": "2027-01-07T06:00+08:00",
+      "valor": 0,
+      "previsto": true
+    },
+    {
+      "id": "sanity-supply",
+      "nome": "Sanity Supply",
+      "inicio": "2026-12-31T04:00",
+      "fim": "2027-01-06T17:00",
+      "valor": 0
+    }
+  ],
+  "endgame": [
+    {
+      "id": "wariness",
+      "nome": "Echoes of War: Season of Wariness",
+      "inicio": "2026-12-16T12:00",
+      "fim": "2027-01-07T06:00+08:00",
+      "valor": 300,
+      "previsto": true
+    }
+  ],
+  "atualizado": "2026-12-29",
+  "fontes": [
+    "https://neptuneimpact.com/endfield/version-calendar/",
+    "https://gachafans.com/endfield/guides/endgame-guide",
+    "https://endsync.vercel.app/events/",
+    "https://allthings.how/arknights-endfield-2-0-release-date/",
+    "https://gachago.com/en/news/arknights-endfield-2-0-release-date-the-pallids-end",
+    "https://endfield.gryphline.com/en-us/news"
+  ]
+}

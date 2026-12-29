@@ -1,0 +1,81 @@
+{
+  "patch": {
+    "nome": "3.4",
+    "fim": "2027-01-13T06:00+08:00"
+  },
+  "proximos": [
+    {
+      "nome": "3.5"
+    }
+  ],
+  "diaria": 60,
+  "semanais": [
+    {
+      "id": "ridu",
+      "nome": "Ridu Weekly",
+      "valor": 60
+    },
+    {
+      "id": "hollow",
+      "nome": "Hollow Zero: Bounty Commission",
+      "valor": 160
+    }
+  ],
+  "eventos": [
+    {
+      "id": "5000175",
+      "nome": "Speak Your Mind Tea Party!",
+      "inicio": "2026-12-09T10:00",
+      "fim": "2027-01-04T03:59",
+      "valor": 300,
+      "imagem": "https://static.wikia.nocookie.net/zenless-zone-zero/images/5/51/Event_Speak_Your_Mind_Tea_Party%21.png/revision/latest?cb=20261207124211"
+    },
+    {
+      "id": "5000174",
+      "nome": "Lost in a Theatrical Dream",
+      "inicio": "2026-12-01T10:00",
+      "fim": "2027-01-12T03:59",
+      "valor": 1100,
+      "imagem": "https://static.wikia.nocookie.net/zenless-zone-zero/images/3/39/Event_Lost_in_a_Theatrical_Dream.png/revision/latest?cb=20261201060000"
+    },
+    {
+      "id": "5000177",
+      "nome": "Operation Maximum Decibels",
+      "inicio": "2026-12-23T10:00",
+      "fim": "2027-01-12T03:59",
+      "valor": 300,
+      "imagem": "https://static.wikia.nocookie.net/zenless-zone-zero/images/f/fc/Event_Operation_Maximum_Decibels.png/revision/latest?cb=20261221063823"
+    },
+    {
+      "id": "5000178",
+      "nome": "Snap! Tracking Hot Topics!",
+      "inicio": "2027-01-01T10:00",
+      "fim": "2027-01-12T03:59",
+      "valor": 300
+    }
+  ],
+  "endgame": [
+    {
+      "id": "deadly_assault",
+      "nome": "Deadly Assault",
+      "inicio": "2026-12-18T04:00",
+      "fim": "2027-01-01T03:59",
+      "valor": 300,
+      "ciclo": 14
+    },
+    {
+      "id": "shiyu_defense",
+      "nome": "Shiyu Defense",
+      "inicio": "2026-12-25T04:00",
+      "fim": "2027-01-08T03:59",
+      "valor": 780,
+      "ciclo": 14
+    }
+  ],
+  "atualizado": "2026-12-29",
+  "fontes": [
+    "https://api.ennead.cc/mihoyo/zenless/calendar",
+    "https://timesaver.gg/blog/zzz-polychrome-farming",
+    "https://timesaver.gg/blog/zzz-3-5"
+  ]
+}

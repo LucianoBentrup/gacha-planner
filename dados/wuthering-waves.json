@@ -1,0 +1,161 @@
+{
+  "patch": {
+    "nome": "4.0",
+    "fim": "2027-02-01T11:59"
+  },
+  "proximos": [
+    {
+      "nome": "4.1"
+    }
+  ],
+  "diaria": 60,
+  "semanais": [
+    {
+      "id": "semanal",
+      "nome": "Fantasies of the Thousand Gateways",
+      "valor": 160
+    }
+  ],
+  "eventos": [
+    {
+      "id": "tomorrow",
+      "nome": "Behold, New Federation's Tomorrow!",
+      "inicio": "2026-12-22T10:00+08:00",
+      "fim": "2027-02-01T03:59",
+      "valor": 0,
+      "tiros": 10
+    },
+    {
+      "id": "wilderness",
+      "nome": "Gifts of Wilderness",
+      "inicio": "2026-12-22T11:00+08:00",
+      "fim": "2027-02-01T03:59",
+      "valor": 0,
+      "tiros": 5
+    },
+    {
+      "id": "invitation",
+      "nome": "New Federation: An Invitation",
+      "inicio": "2026-12-22T11:00+08:00",
+      "fim": "2027-02-01T11:59",
+      "valor": 300
+    },
+    {
+      "id": "game-of-fate",
+      "nome": "Square Up: Game of Fate",
+      "inicio": "2026-12-22T11:00+08:00",
+      "fim": "2027-02-01T11:59",
+      "valor": 1200
+    },
+    {
+      "id": "traces",
+      "nome": "Traces of the Past",
+      "inicio": "2026-12-31T04:00",
+      "fim": "2027-01-14T03:59",
+      "valor": 400
+    },
+    {
+      "id": "encounters",
+      "nome": "New Federation Encounters",
+      "fim": "2027-01-22T19:00+08:00",
+      "valor": 140
+    },
+    {
+      "id": "dream-in-the-shell",
+      "nome": "Dream in the Shell",
+      "inicio": "2027-01-14T10:00",
+      "fim": "2027-02-01T03:59",
+      "valor": 800
+    },
+    {
+      "id": "sync-simulation",
+      "nome": "Sync Simulation",
+      "inicio": "2027-01-14T10:00",
+      "fim": "2027-02-01T03:59",
+      "valor": 500
+    },
+    {
+      "id": "sierra-buffalo",
+      "nome": "Beyond the Waves: Sierra Buffalo",
+      "inicio": "2027-01-21T04:00",
+      "fim": "2027-02-01T03:59",
+      "valor": 400
+    },
+    {
+      "id": "buffalo-gold-rush",
+      "nome": "Buffalo Gold Rush",
+      "valor": 500
+    },
+    {
+      "id": "old-scars",
+      "nome": "New Fed, Old Scars",
+      "valor": 210
+    },
+    {
+      "id": "mechsuit-prime",
+      "nome": "Mechsuit Prime",
+      "valor": 300
+    },
+    {
+      "id": "v4-0-wuthering-waves-twitch-drops",
+      "valor": null,
+      "nome": "V4.0 Wuthering Waves Twitch Drops",
+      "inicio": "2026-12-21T19:00-08:00",
+      "fim": "2027-01-21T18:59-08:00"
+    },
+    {
+      "id": "sweetdream-tuning",
+      "valor": null,
+      "nome": "Sweetdream Tuning",
+      "inicio": "2026-12-22T11:00+08:00",
+      "fim": "2027-02-01T11:59"
+    },
+    {
+      "id": "back-to-solaris",
+      "valor": null,
+      "nome": "Back to Solaris",
+      "inicio": "2026-12-22T11:00+08:00",
+      "fim": "2027-02-01T23:59+08:00"
+    }
+  ],
+  "endgame": [
+    {
+      "id": "tower",
+      "nome": "Tower of Adversity",
+      "inicio": "2026-12-07T04:00",
+      "fim": "2027-01-04T03:59",
+      "valor": 800,
+      "ciclo": 28
+    },
+    {
+      "id": "whimpering",
+      "nome": "Whimpering Wastes",
+      "inicio": "2026-12-21T04:00",
+      "fim": "2027-01-18T03:59",
+      "valor": 800,
+      "ciclo": 28
+    },
+    {
+      "id": "endstate",
+      "nome": "Endstate Matrix: Nightmare's End",
+      "inicio": "2026-12-29T04:00",
+      "fim": "2027-02-01T11:59",
+      "valor": 400,
+      "previsto": true
+    }
+  ],
+  "atualizado": "2026-12-29",
+  "fontes": [
+    "https://www.theclick.gg/wuthering-waves-4-0-events/",
+    "https://gachafans.com/wuwa/news/version-4-0-events-calendar-astrite",
+    "https://www.wuwabuild.com/pull-count",
+    "https://www.wuwabuild.com/endgame",
+    "https://game8.co/games/Wuthering-Waves/archives/568117",
+    "https://github.com/AureusX-io/gacha-events"
+  ],
+  "ignorar": [
+    "Bountiful Crescendo",
+    "Chord Cleansing"
+  ],
+  "credito": "Wuthering Waves Wiki, CC BY-SA 4.0"
+}
