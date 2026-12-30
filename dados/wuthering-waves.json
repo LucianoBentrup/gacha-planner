@@ -174,8 +174,8 @@
     {
       "id": "sync-simulation",
       "nome": "Sync Simulation",
-      "inicio": "2027-01-14T10:00",
-      "fim": "2027-02-01T03:59",
+      "inicio": "2027-01-14T10:00+08:00",
+      "fim": "2027-02-01T03:59+08:00",
       "valor": 500
     },
     {
@@ -248,7 +248,7 @@
       "previsto": true
     }
   ],
-  "atualizado": "2026-12-29",
+  "atualizado": "2026-12-30",
   "fontes": [
     "https://www.theclick.gg/wuthering-waves-4-0-events/",
     "https://gachafans.com/wuwa/news/version-4-0-events-calendar-astrite",

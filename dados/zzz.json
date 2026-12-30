@@ -65,6 +65,16 @@
       "arma": true,
       "inicio": "2027-01-01T12:00",
       "fim": "2027-01-21T14:59"
+    },
+    {
+      "nome": "Cecilia",
+      "inicio": "2027-01-13T01:00Z",
+      "fim": "2027-02-03T11:59"
+    },
+    {
+      "nome": "Vivian",
+      "inicio": "2027-01-13T01:00Z",
+      "fim": "2027-02-03T11:59"
     }
   ],
   "eventos": [
@@ -192,7 +202,7 @@
       "valor": 580
     }
   ],
-  "atualizado": "2026-12-29",
+  "atualizado": "2026-12-30",
   "fontes": [
     "https://api.ennead.cc/mihoyo/zenless/calendar",
     "https://zenless.hoyoverse.com/en-us/news/167559",
