@@ -23,6 +23,10 @@
       "valor": 50
     }
   ],
+  "passe": {
+    "id": "1.0",
+    "fim": "2027-02-17T03:59"
+  },
   "banners": [
     {
       "nome": "Cinderella",

@@ -50,7 +50,7 @@ function mesclarBanners(dados, lidos, agora) {
 }
 
 // A data vem da fonte. O prêmio só preenche o que está vazio: se discordar do que já tem, avisa em vez de trocar.
-export function mesclar(dados, { eventos, banners = [], patch, patchFim }, agora) {
+export function mesclar(dados, { eventos = [], banners = [], patch, patchFim, passe }, agora) {
   const avisos = mesclarBanners(dados, banners, agora);
 
   for (const { endgame, pagina, ...lido } of eventos) {
@@ -84,6 +84,7 @@ export function mesclar(dados, { eventos, banners = [], patch, patchFim }, agora
   for (const lista of ['eventos', 'endgame']) {
     dados[lista] = dados[lista].filter((e) => !e.fim || e.ciclo || emMs(e.fim) > agora - 45 * DIA);
   }
+  if (passe) dados.passe = passe;
   if (patchFim) {
     // O patch cadastrado já acabou, então essa data é do seguinte.
     if (emMs(dados.patch.fim) <= agora) dados.patch = dados.proximos?.shift() ?? {};

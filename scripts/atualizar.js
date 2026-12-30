@@ -5,6 +5,7 @@ import { zzz, zzzAnuncio, starRail } from './fontes/hoyo.js';
 import { silverPalace } from './fontes/silver-palace.js';
 import { endfield } from './fontes/endfield.js';
 import { wuthering } from './fontes/wuthering.js';
+import { passe } from './fontes/passe.js';
 
 const FONTES = [
   ['zzz', zzz],
@@ -13,6 +14,9 @@ const FONTES = [
   ['silver-palace', silverPalace],
   ['endfield', endfield],
   ['wuthering-waves', wuthering],
+  ['zzz', passe('zzz', 'New Eridu City Fund'), 'passe'],
+  ['hsr', passe('hsr', 'Nameless Honor'), 'passe'],
+  ['wuthering-waves', passe('wuwa', 'Pioneer Podcast'), 'passe'],
 ];
 
 const AGENTE = 'GachaPlanner/1.0 (fan project)';
@@ -61,7 +65,7 @@ for (const [id, { url, ler, premio, personagem }, detalhe] of FONTES) {
   const dados = JSON.parse(await readFile(arquivo));
   try {
     const colhido = await ler(await baixarJson(url), dados, Date.now(), baixarJson);
-    if (!colhido.eventos.length) throw new Error('a fonte veio sem eventos');
+    if (colhido.eventos?.length === 0) throw new Error('a fonte veio sem eventos');
     if (premio) await completarPremios(colhido.eventos, dados, premio);
     if (personagem) await nomearBanners(colhido.banners, dados, personagem);
     const antes = JSON.stringify(dados);

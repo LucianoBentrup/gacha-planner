@@ -41,6 +41,13 @@ function evento(texto, titulo) {
   };
 }
 
+function passe(texto, titulo) {
+  if (titulo !== '"Truthfinder\'s Warrant" Details') return null;
+  const id = texto.match(/From the Version ([\d.]+) update/)?.[1];
+  const fim = lerPrazo(texto);
+  return id && fim ? { id, fim } : null;
+}
+
 export const silverPalace = {
   url: URL_AVISOS,
   ler({ rsp }) {
@@ -48,9 +55,12 @@ export const silverPalace = {
       .map((aviso) => aviso.contentList.find((c) => c.languageType === 'en_US'))
       .filter(Boolean)
       .map(({ noticeContent, shortTitle }) => [noticeContent.replace(/<[^>]*>/g, ''), shortTitle]);
+    // O aviso da temporada passada pode continuar no arquivo.
+    const temporada = avisos.map((aviso) => passe(...aviso)).filter(Boolean).sort((a, b) => b.fim.localeCompare(a.fim))[0];
     return {
       eventos: avisos.map((aviso) => evento(...aviso)).filter(Boolean),
       banners: avisos.map((aviso) => banner(...aviso)).filter(Boolean),
+      ...(temporada && { passe: temporada }),
     };
   },
 };

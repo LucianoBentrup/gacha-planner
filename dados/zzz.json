@@ -21,6 +21,10 @@
       "valor": 160
     }
   ],
+  "passe": {
+    "id": "2026-12-02",
+    "fim": "2027-01-11T03:59"
+  },
   "banners": [
     {
       "nome": "Sunbringer",
