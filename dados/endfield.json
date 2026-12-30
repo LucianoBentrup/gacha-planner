@@ -109,10 +109,11 @@
     {
       "id": "fortune",
       "nome": "Fortune Connect-and-Win",
-      "inicio": "2027-01-07T12:00+08:00",
+      "inicio": "2027-02-03T12:00",
       "semData": true,
-      "valor": null,
-      "previsto": true
+      "valor": 5000,
+      "previsto": true,
+      "login": 14
     },
     {
       "id": "roll-call",
@@ -147,6 +148,7 @@
     "https://endsync.vercel.app/events/",
     "https://allthings.how/arknights-endfield-2-0-release-date/",
     "https://gachago.com/en/news/arknights-endfield-2-0-release-date-the-pallids-end",
-    "https://endfield.gryphline.com/en-us/news"
+    "https://endfield.gryphline.com/en-us/news",
+    "https://endfieldtools.dev/news/arknights-endfield-1st-anniversary-rewards/"
   ]
 }
