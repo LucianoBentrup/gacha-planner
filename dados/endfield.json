@@ -9,6 +9,9 @@
       "nome": "2.0"
     }
   ],
+  "ignorar": [
+    "A Trove of Festive Gifts"
+  ],
   "diaria": 220,
   "semanais": [
     {
@@ -90,7 +93,7 @@
     },
     {
       "id": "login-2-0",
-      "nome": "2.0 Login Gift",
+      "nome": "Anniversary Gifts",
       "inicio": "2027-01-07T12:00+08:00",
       "semData": true,
       "valor": 2000,
@@ -99,11 +102,10 @@
     },
     {
       "id": "anniversary-gifts",
-      "nome": "Anniversary Gifts Sign-In",
+      "nome": "Festive Gifts",
       "inicio": "2027-01-07T12:00+08:00",
-      "semData": true,
+      "fim": "2027-01-28T11:59",
       "valor": 3000,
-      "previsto": true,
       "login": 1
     },
     {
@@ -149,6 +151,7 @@
     "https://allthings.how/arknights-endfield-2-0-release-date/",
     "https://gachago.com/en/news/arknights-endfield-2-0-release-date-the-pallids-end",
     "https://endfield.gryphline.com/en-us/news",
-    "https://endfieldtools.dev/news/arknights-endfield-1st-anniversary-rewards/"
+    "https://endfieldtools.dev/news/arknights-endfield-1st-anniversary-rewards/",
+    "https://endsync.vercel.app/versions/2-0/"
   ]
 }
