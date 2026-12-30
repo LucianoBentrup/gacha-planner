@@ -153,13 +153,13 @@
       "id": "enter-the-knight",
       "nome": "Opening Act: Enter the Knight",
       "fim": "2027-01-13T05:59+08:00",
-      "valor": null
+      "valor": 520
     },
     {
       "id": "auction-tycoon",
       "nome": "Enigma of the Labyrinth: Auction Tycoon",
       "fim": "2027-01-13T05:59+08:00",
-      "valor": null
+      "valor": 160
     },
     {
       "id": "en-nah-into-your-lap",
@@ -211,7 +211,8 @@
     "https://www.theclick.gg/zenless-zone-zero-3-4-events-and-rewards/",
     "https://www.icy-veins.com/zenless-zone-zero/annihilation-simulacrum",
     "https://gamemarket.gg/news/zenless-zone-zero/what-zzz-events-are-live-right-now-dates-rewards-and-deadlines",
-    "https://www.icy-veins.com/zenless-zone-zero/all-new-program-event"
+    "https://www.icy-veins.com/zenless-zone-zero/all-new-program-event",
+    "https://astravoy.net/zzz/pull-income"
   ],
   "ignorar": [
     "Return to Ridu: Dreams Reborn"
