@@ -92,6 +92,14 @@
       "valor": 2000
     },
     {
+      "id": "anniversary-monthly-pass",
+      "nome": "Anniversary Monthly Pass",
+      "inicio": "2026-12-29T04:00",
+      "fim": "2027-02-01T03:59",
+      "valor": 6000,
+      "login": 30
+    },
+    {
       "id": "login-2-0",
       "nome": "Anniversary Gifts",
       "inicio": "2027-01-07T12:00+08:00",
