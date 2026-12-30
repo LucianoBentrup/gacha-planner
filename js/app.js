@@ -214,6 +214,12 @@ document.addEventListener('toggle', ({ target }) => (target.open ? abertos.add(t
 // Imagem que não carrega sai e deixa à mostra a cor do jogo.
 tela.addEventListener('error', ({ target }) => target.tagName === 'IMG' && target.remove(), true);
 
+// O site aberto em duas abas: a que ficou parada gravaria o estado velho por cima do novo.
+addEventListener('storage', () => {
+  estado = lerEstado();
+  desenhar();
+});
+
 idioma.addEventListener('click', () => salvar((e) => (e.idioma = e.idioma === 'pt' ? 'en' : 'pt')));
 
 // Sem redesenhar no meio da digitação.
