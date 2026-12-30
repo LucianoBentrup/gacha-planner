@@ -4,7 +4,7 @@ por Fairexd Labs
 
 Administra vários gachas num lugar só: o que fecha primeiro, o que já fiz, quantos pulls vou ter no fim do patch e que banner vem pela frente. Não é calculadora de conta nem de build.
 
-Jogos: Zenless Zone Zero, Honkai: Star Rail, Silver Palace, Arknights: Endfield e Wuthering Waves. Em português e inglês. Sem login: o que você marca fica só no seu navegador, e dá pra exportar.
+Jogos: Zenless Zone Zero, Honkai: Star Rail, Silver Palace, Arknights: Endfield e Wuthering Waves. Em português e inglês. Sem login: o que você marca fica salvo só no seu navegador, e dá pra exportar.
 
 ## Rodar
 
@@ -19,6 +19,14 @@ Não tem build nem dependência. Qualquer servidor de arquivos serve:
 Feito pro Cloudflare Pages: `npm run montar` como comando de build e `dist` como pasta de saída. O site abre em `/gachaplanner`.
 
 O botão de feedback só aparece quando o projeto tem um banco D1 ligado com o nome `BANCO`. Ele guarda o texto, a tela, o idioma e o dia, nada sobre quem escreveu.
+
+## Contagem
+
+Com o mesmo `BANCO`, o site conta quantas pessoas abriram e quantas ligaram algum jogo no dia, na semana (segunda a domingo) e no mês, e quantas fizeram cada evento no mês. O dia vira à meia-noite de São Paulo. O saldo e o resto das marcações não saem do navegador.
+
+O IP só serve pra não contar a mesma pessoa duas vezes. Ele é misturado com o navegador, o item contado e um segredo que o servidor sorteia, e só o resultado é gravado. Cada dia, semana e mês tem o seu segredo. Quando o período acaba, a próxima visita guarda o total e apaga o segredo e os códigos. O navegador guarda o que já foi contado, pra não mandar de novo.
+
+Os números abrem em `/gachaplanner/numeros?chave=...`, com a chave na variável `CHAVE_NUMEROS` do projeto. Sem ela a página não existe.
 
 ## Dados
 
