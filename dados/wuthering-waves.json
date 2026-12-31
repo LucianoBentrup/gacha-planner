@@ -224,6 +224,41 @@
       "nome": "Back to Solaris",
       "inicio": "2026-12-22T11:00+08:00",
       "fim": "2027-02-01T23:59+08:00"
+    },
+    {
+      "id": "120-million-downloads-thank-you-gift",
+      "nome": "120 Million Downloads Thank-you Gift",
+      "inicio": "2026-12-11T20:20+08:00",
+      "fim": "2026-12-31T23:59+08:00",
+      "valor": null
+    },
+    {
+      "id": "v4-0-discord-sign-in-event",
+      "nome": "V4.0 Discord Sign-In Event",
+      "inicio": "2026-12-23T00:00+08:00",
+      "fim": "2027-01-05T23:59+08:00",
+      "valor": null
+    },
+    {
+      "id": "v4-0-battle-rush",
+      "nome": "V4.0 Battle Rush",
+      "inicio": "2026-12-22T00:00-08:00",
+      "fim": "2027-01-22T23:59-08:00",
+      "valor": null
+    },
+    {
+      "id": "v4-0-fan-creation-event",
+      "nome": "V4.0 Fan Creation Event",
+      "inicio": "2026-12-22T00:00-08:00",
+      "fim": "2027-01-22T23:59-08:00",
+      "valor": null
+    },
+    {
+      "id": "v4-0-content-creation-event",
+      "nome": "V4.0 Content Creation Event",
+      "inicio": "2026-12-22T10:00+08:00",
+      "fim": "2027-02-01T23:59+08:00",
+      "valor": null
     }
   ],
   "endgame": [
@@ -252,7 +287,7 @@
       "previsto": true
     }
   ],
-  "atualizado": "2026-12-30",
+  "atualizado": "2026-12-31",
   "fontes": [
     "https://www.theclick.gg/wuthering-waves-4-0-events/",
     "https://gachafans.com/wuwa/news/version-4-0-events-calendar-astrite",
