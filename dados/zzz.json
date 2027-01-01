@@ -111,7 +111,8 @@
       "nome": "Snap! Tracking Hot Topics!",
       "inicio": "2027-01-01T10:00",
       "fim": "2027-01-12T03:59",
-      "valor": 300
+      "valor": 300,
+      "imagem": "https://static.wikia.nocookie.net/zenless-zone-zero/images/5/5e/Event_Snap%21_Tracking_Hot_Topics%21.png/revision/latest?cb=20261231231215"
     },
     {
       "id": "all-new-program",
@@ -206,7 +207,7 @@
       "valor": 580
     }
   ],
-  "atualizado": "2026-12-31",
+  "atualizado": "2027-01-01",
   "fontes": [
     "https://api.ennead.cc/mihoyo/zenless/calendar",
     "https://zenless.hoyoverse.com/en-us/news/167559",
